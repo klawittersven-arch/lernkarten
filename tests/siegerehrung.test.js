@@ -103,7 +103,7 @@ async function main() {
     H.pruefe(await p.locator('#klasse-name').textContent() === 'Klasse 3BFP2/2', 'gewählte Klasse wird angezeigt');
     H.pruefe(/\?k=3bfp2-2$/.test(p.url()), 'Adresse merkt die Klasse', p.url());
     const kacheln = await p.locator('#wahl-liste button .titel').allTextContents();
-    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Notfall-Run!']),
+    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Klausur-Challenge ETH', 'Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Notfall-Run!']),
       'Listen: je Kartensatz eine Challenge, dazu Notfall-Run!', kacheln);
     const unter = await p.locator('#wahl-liste button .unter').allTextContents();
     H.pruefe(new Set(unter).size === unter.length && unter.includes('Notfallsituationen') && unter.includes('Diabetes mellitus'),

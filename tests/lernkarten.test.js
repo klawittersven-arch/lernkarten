@@ -14,7 +14,8 @@ const SAETZE = [
   { ordner: 'kb1-diabetes', themen: 11, karten: 77, hinweis: true },
   { ordner: 'kb1-notfall', themen: 5, karten: 76, hinweis: true },
   { ordner: 'kb2-beratung', themen: 7, karten: 81, hinweis: true },
-  { ordner: 'kb2-notfall', themen: 4, karten: 70, hinweis: true }
+  { ordner: 'kb2-notfall', themen: 4, karten: 70, hinweis: true },
+  { ordner: 'eth-notfall', themen: 3, karten: 60, hinweis: true }
 ];
 
 function kartenLaden(ordner) {

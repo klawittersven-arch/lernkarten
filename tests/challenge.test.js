@@ -11,7 +11,7 @@ const H = require('./hilfen');
 const { attrappeErstellen, TEST_SCHLUESSEL } = require('./apps-script-attrappe');
 
 const ERGEBNISSE = path.join(__dirname, 'ergebnisse');
-const SAETZE = ['kb1-diabetes', 'kb1-notfall', 'kb2-beratung', 'kb2-notfall'];
+const SAETZE = ['kb1-diabetes', 'kb1-notfall', 'kb2-beratung', 'kb2-notfall', 'eth-notfall'];
 const TYPEN = ['auswahl', 'richtigfalsch', 'zuordnen', 'reihenfolge', 'zahl', 'zeile', 'mehrfach'];
 
 function laden(datei, name) {
@@ -169,7 +169,7 @@ async function alleBeantworten(p, richtig, jedeAufgabe) {
     H.pruefe(rf <= 2, `${satz}: kaum noch reines Richtig/Falsch (${rf}) – Aussagen werden mit Begründung beurteilt`);
     const themaFehler = F.themen.map((t) => [abTitel(t), themaPruefen(t)]).filter((x) => x[1].length);
     H.pruefe(themaFehler.length === 0, `${satz}: Gewichte und Schreibübungen gültig`, themaFehler);
-    H.pruefe(F.themen.every((t) => typeof t.gewicht === 'number') && F.themen.some((t) => t.gewicht === 0) && F.themen.some((t) => t.gewicht === 3),
+    H.pruefe(F.themen.every((t) => typeof t.gewicht === 'number') && (F.themen.length <= 3 || F.themen.some((t) => t.gewicht === 0)) && F.themen.some((t) => t.gewicht === 3),
       `${satz}: jedes Thema hat ein Gewicht (${F.themen.map((t) => t.gewicht).join(', ')})`);
     const schreiben = F.themen.flatMap((t) => t.schreiben || []);
     H.pruefe(schreiben.length >= 4, `${satz}: ${schreiben.length} Schreibübungen ohne Punkte`);
