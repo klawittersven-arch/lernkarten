@@ -229,7 +229,7 @@ var LERNKARTEN = {
             '**Haut warm und rosig** – keine Zentralisation'
           ] },
         { nr: 11,
-          vorne: 'Ich kann *erläutern*, wie es bei einer **Anaphylaxie** zum Schock kommt.',
+          vorne: 'Ich kann die **Entstehung des anaphylaktischen Schocks** *erläutern*.',
           hinten: [
             'Ein Allergen löst eine allergische Sofortreaktion aus: Mastzellen setzen **Histamin** frei.',
             'Die Gefäße werden **weit und durchlässig**. Flüssigkeit tritt ins Gewebe (Quaddeln, Schwellungen).',
@@ -596,7 +596,7 @@ var LERNKARTEN = {
             'Wird der Husten schwach: sofort laut um Hilfe rufen und handeln.'
           ] },
         { nr: 32,
-          vorne: 'Ich kann anhand der Situation eine leichte von einer schweren Atemwegsverlegung *unterscheiden* (mit Zeilen):',
+          vorne: 'Ich kann in einem Fall eine leichte von einer schweren Atemwegsverlegung *unterscheiden* (mit Zeilen):',
           zeilen: [
             'Herr Walter Roth (80) hat eine Parkinson-Krankheit; seine Hände zittern leicht, wie immer. Er trägt eine Brille.',
             'Beim Abendessen trinkt er Pfefferminztee und isst ein Wurstbrot. Am Nachbartisch lacht jemand laut.',

@@ -117,16 +117,33 @@ var CHALLENGE_FRAGEN = {
       ],
       schreiben: [
         { typ: 'schreiben',
-          frage: 'Erläutern Sie, wie der Körper in der Frühphase eines Schocks den Blutdruck aufrechterhält. Begründen Sie, warum ein fast normaler Blutdruck einen Schock nicht ausschließt.',
+          frage: 'Beurteilen Sie die Aussage der Kollegin. Erläutern Sie dabei, wie der Körper von Frau Ilić den Blutdruck noch hält.',
+          fall: 'Frau Ilić (58) wurde heute am Knie operiert. Der Verband ist durchgeblutet. Puls 112/min (vorhin 78/min), Blutdruck 116/78 mmHg (vorhin 124/80 mmHg). Ihre Haut ist blass und kühl. Eine Kollegin sagt: „Der Blutdruck ist doch fast wie vorhin – ein Schock ist das nicht.“',
           muster: [
+            'Die Aussage ist falsch. Der Puls ist deutlich gestiegen, die Haut ist blass und kühl – das sind Frühzeichen eines Schocks.',
             'Sinkt der Blutdruck, melden das die Barorezeptoren. Der Sympathikus wird aktiviert: Das Herz schlägt schneller und kräftiger, die Gefäße in Haut, Muskeln, Nieren und Darm werden eng (Zentralisation). RAAS und ADH halten zusätzlich Wasser zurück.',
-            'So bleibt der Blutdruck eine Zeit lang fast normal (Kompensation). Ein deutlicher Blutdruckabfall ist erst ein spätes Zeichen – deshalb schließt ein normaler Wert einen Schock nicht aus.'
+            'So bleibt der Blutdruck eine Zeit lang fast normal (Kompensation). Er fällt erst spät – ein fast normaler Wert schließt einen Schock deshalb nicht aus.'
           ],
           checkliste: [
-            'Barorezeptoren und Sympathikus genannt?',
-            'Zentralisation erklärt?',
-            'RAAS oder ADH erwähnt?',
+            'Ein klares Urteil?',
+            'Frühzeichen aus dem Fall genannt?',
+            'Sympathikus und Zentralisation erklärt?',
             'Begründet, dass der Blutdruck erst spät fällt?'
+          ] },
+        { typ: 'schreiben',
+          frage: 'Beschreiben Sie die Schockspirale in Schritten. Erklären Sie, warum man von einer „Spirale“ spricht.',
+          muster: [
+            'Die Ursache bleibt bestehen, der Ausgleich reicht nicht mehr. Die Zellen bekommen zu wenig Sauerstoff.',
+            'Sie gewinnen Energie ohne Sauerstoff (anaerob). Dabei entsteht Laktat, das Blut wird sauer (Azidose).',
+            'Die Gefäße erschlaffen und werden weit und durchlässig. Flüssigkeit tritt ins Gewebe aus, das Blut „versackt“.',
+            'Noch weniger Blut fließt zum Herzen zurück, der Blutdruck fällt – die Organe bekommen noch weniger Sauerstoff. Am Ende stehen Organversagen und Tod.',
+            '„Spirale“: Jede Folge verstärkt die Ursache – ein Teufelskreis.'
+          ],
+          checkliste: [
+            'Sauerstoffmangel und Laktat (Azidose) genannt?',
+            'Weite, durchlässige Gefäße beschrieben?',
+            'Blutdruckabfall und Organversagen am Ende?',
+            'Den Begriff „Spirale“ erklärt?'
           ] }
       ]
     },
@@ -215,11 +232,31 @@ var CHALLENGE_FRAGEN = {
             'vor allem zu Haut und Nieren geleitet.',
             'gezielt in den Beinen gesammelt.',
             'aus der Lunge in den Bauch verschoben.'
+          ] },
+        { typ: 'auswahl',
+          frage: 'Was haben der hypovolämische, der anaphylaktische und der neurogene Schock **gemeinsam**?',
+          antworten: [
+            'Der Blutdruck fällt, die Organe bekommen zu wenig Sauerstoff.',
+            'Bei allen dreien ist der Puls langsam, weil der Sympathikus ausfällt.',
+            'Die Ursache ist bei allen drei Schockformen ein Blutverlust.',
+            'Die Haut ist bei allen dreien warm, trocken und rosig.'
+          ] },
+        { typ: 'mehrfach',
+          frage: 'Welche Ursachen können zu einem **hypovolämischen Schock** führen? Tippen Sie alle richtigen an.',
+          richtig: ['starke Blutung nach außen', 'Magen-Darm-Blutung', 'großflächige Verbrennung', 'starker Durchfall und Erbrechen'],
+          falsch: ['Herzinfarkt', 'Insektenstich bei einer Allergie'] },
+        { typ: 'auswahl',
+          frage: 'Warum zählen der anaphylaktische und der neurogene Schock zu den **distributiven** Schockformen?',
+          antworten: [
+            'Die Gefäße sind weit gestellt (relativer Volumenmangel).',
+            'Bei beiden verliert der Körper sehr viel Blut nach außen.',
+            'Bei beiden versagt das Herz als Pumpe.',
+            'Bei beiden behindert ein Gerinnsel den Blutfluss.'
           ] }
       ],
       schreiben: [
         { typ: 'schreiben',
-          frage: 'Begründen Sie anhand von vier Symptomen aus der Situation, welche Schockform bei Frau Lorenz vorliegt.',
+          frage: 'Identifizieren Sie die Schockform bei Frau Lorenz. Begründen Sie Ihre Einschätzung mit mindestens vier Befunden aus der Situation.',
           fall: 'Frau Lorenz (52) hat eine Fischallergie. 15 Minuten nach einem Essen mit Fischsauce kratzt sie sich, am Bauch sind Quaddeln. „Mir ist so schwindelig und übel.“ Sie ist blass und unruhig. Puls 124/min, Blutdruck 86/52 mmHg (morgens: 72/min, 128/78 mmHg).',
           muster: [
             'Bei Frau Lorenz liegt ein anaphylaktischer Schock vor.',
@@ -227,11 +264,11 @@ var CHALLENGE_FRAGEN = {
           ],
           checkliste: [
             'Die Schockform benannt?',
-            'Vier Symptome aus dem Fall genannt?',
+            'Mindestens vier Befunde aus dem Fall genannt?',
             'Die Kreislaufbeteiligung genannt?'
           ] },
         { typ: 'schreiben',
-          frage: 'Beschreiben Sie fünf Sofortmaßnahmen, die Sie bei Herrn Martens bis zum Eintreffen des Rettungsdienstes einleiten. Begründen Sie die Positionierung.',
+          frage: 'Was tun Sie bei Herrn Martens, bis der Rettungsdienst da ist? Beschreiben Sie Ihre Sofortmaßnahmen und begründen Sie, wie Sie ihn positionieren.',
           fall: 'Herr Martens (74) wird in der Tagespflege von einer Wespe in die Oberlippe gestochen. Nach 5 Minuten: Lippe stark geschwollen, Quaddeln am Hals, kloßige Stimme, pfeifende Einatmung. AF 28/min, Puls 124/min, Blutdruck 92/60 mmHg. Keine Ärztin im Haus, kein Notfallset.',
           muster: [
             'Hilfe holen: Eine Kollegin setzt den Notruf 112 ab; Herrn Martens nicht allein lassen.',
@@ -241,7 +278,7 @@ var CHALLENGE_FRAGEN = {
             'Nichts essen oder trinken lassen; Uhrzeit, Werte und Maßnahmen notieren. Adrenalin i. m. und Sauerstoff nur n. ä. A. – hier durch die Notärztin.'
           ],
           checkliste: [
-            'Fünf Maßnahmen beschrieben?',
+            'Mindestens fünf Maßnahmen beschrieben?',
             'Positionierung mit dem Leitsymptom begründet?',
             'Medikamente und Sauerstoff als „nach Anordnung“ gekennzeichnet?'
           ] }
@@ -324,25 +361,38 @@ var CHALLENGE_FRAGEN = {
         { typ: 'mehrfach',
           frage: 'Welche Zeichen sprechen für eine **lebensbedrohliche Blutung**? Tippen Sie alle richtigen an.',
           richtig: ['Blut spritzt stoßweise', 'hellrotes Blut', 'in kurzer Zeit sehr viel Blut'],
-          falsch: ['dunkles Blut sickert langsam', 'die Wunde ist schon verschorft'] }
+          falsch: ['dunkles Blut sickert langsam', 'die Wunde ist schon verschorft'] },
+        { typ: 'mehrfach',
+          frage: 'Amputationsverletzung: Wie versorgen Sie den **Stumpf**? Tippen Sie alle richtigen an.',
+          richtig: ['fest auf die Wunde drücken', 'Stumpfverband mit Druckpolster', 'steril abdecken', 'Schockzeichen beobachten'],
+          falsch: ['den Stumpf unter fließendem Wasser abspülen', 'den Stumpf direkt auf Eis legen'] },
+        { typ: 'auswahl',
+          frage: 'In einer Wunde am Oberschenkel steckt noch ein **Messer**. Was tun Sie damit?',
+          antworten: [
+            'Es bleibt drin – ich polstere es ab und mache es fest.',
+            'Ich ziehe es vorsichtig heraus und drücke dann fest auf die Wunde.',
+            'Ich ziehe es heraus und spüle die Wunde gründlich mit Wasser aus.',
+            'Ich lasse es drin und lege direkt an der Wunde ein Tourniquet an.'
+          ] }
       ],
       schreiben: [
         { typ: 'schreiben',
-          frage: 'Beschreiben Sie Ihr Vorgehen zur Blutstillung am rechten Unterarm in der richtigen Reihenfolge.',
+          frage: 'Eine Mitschülerin hat noch nie eine starke Blutung versorgt. Beschreiben Sie ihr Schritt für Schritt, wie Sie die Blutung bei Herrn Demir stillen, und begründen Sie die Reihenfolge.',
           fall: 'Der Koch Herr Demir hat sich an der laufenden Aufschnittmaschine tief in den rechten Unterarm geschnitten. Hellrotes Blut spritzt stoßweise aus der Wunde. Eine Kollegin setzt den Notruf ab.',
           muster: [
             'Eigenschutz: Aufschnittmaschine ausschalten bzw. Stecker ziehen, Einmalhandschuhe anziehen.',
-            'Herrn Demir hinsetzen, sofort fest direkt auf die Wunde drücken, dann Druckverband anlegen (Wundauflage, Druckpolster; blutet es durch: zweites Polster; Nagelbettprobe).',
+            'Herrn Demir hinsetzen, sofort fest direkt auf die Wunde drücken – das stoppt die Blutung am schnellsten. Dann Druckverband anlegen, damit der Druck bleibt, wenn die Hände frei werden (Wundauflage, Druckpolster; blutet es durch: zweites Polster; Nagelbettprobe).',
             'Steht die lebensbedrohliche Blutung so nicht: so früh wie möglich ein Tourniquet 5–7 cm oberhalb der Wunde anlegen, nicht über einem Gelenk.',
             'Uhrzeit notieren, nicht lockern, an den Rettungsdienst übergeben; Schockzeichen beobachten, nicht allein lassen.'
           ],
           checkliste: [
             'Vier Schritte in der richtigen Reihenfolge?',
             'Jeder Schritt mit Fallbezug (z. B. Maschine ausschalten)?',
+            'Die Reihenfolge begründet (z. B. Druck stoppt die Blutung am schnellsten)?',
             'Tourniquet: Ort, Uhrzeit, nicht lockern?'
           ] },
         { typ: 'schreiben',
-          frage: 'Nennen Sie zwei Maßnahmen bei einer offenen Unterarmfraktur und begründen Sie diese.',
+          frage: 'Welche zwei Maßnahmen sind bei diesem offenen Bruch besonders wichtig? Nennen Sie sie und begründen Sie jede mit „weil …“ oder „sonst …“.',
           fall: 'Eine Bewohnerin ist gestürzt. Am linken Unterarm ist eine Wunde, ein Knochenstück ist zu sehen. Sie ist wach, die Blutung ist gering. Der Notruf ist abgesetzt.',
           muster: [
             'Ich decke die Wunde steril ab, weil sonst Keime an den Knochen gelangen (Knochenentzündung).',
@@ -410,7 +460,7 @@ var CHALLENGE_FRAGEN = {
             'Kein Schock, aber sofort den Notruf wählen wegen des niedrigen Blutdrucks.'
           ] },
         { typ: 'auswahl',
-          frage: 'Welcher Befund wäre bei einem **neurogenen Schock** anders als bei einer inneren Blutung?',
+          frage: 'Woran können Sie einen **neurogenen Schock** von einem Schock durch eine innere Blutung unterscheiden?',
           antworten: [
             'Der Puls ist langsam oder normal statt schnell.',
             'Der Blutdruck ist niedrig.',
@@ -420,7 +470,7 @@ var CHALLENGE_FRAGEN = {
       ],
       schreiben: [
         { typ: 'schreiben',
-          frage: 'Begründen Sie, warum Herr Pfeiffer möglichst nicht bewegt werden soll, und beschreiben Sie eine Maßnahme dazu.',
+          frage: 'Herr Pfeiffer möchte, dass Sie ihm aufhelfen. Begründen Sie, warum Sie das nicht tun, und beschreiben Sie, was Sie stattdessen tun.',
           fall: 'Herr Pfeiffer (79) ist rückwärts sechs Stufen gestürzt und mit dem Kopf gegen die Wand geprallt. „Mein Nacken tut so weh. Und meine Hände kribbeln.“ Er ruft: „Helfen Sie mir hoch!“',
           muster: [
             'Der Sturz mit Kopfanprall, die Nackenschmerzen und das Kribbeln in beiden Händen weisen auf eine Verletzung der Halswirbelsäule mit Beteiligung des Rückenmarks hin. Jede Bewegung kann das Rückenmark weiter schädigen – es droht eine Querschnittlähmung, bei hoher Verletzung eine Atemlähmung.',
@@ -430,6 +480,21 @@ var CHALLENGE_FRAGEN = {
             'Hinweise aus dem Fall genannt?',
             'Folge der Bewegung (Querschnittlähmung) erklärt?',
             'Eine Maßnahme genau beschrieben?'
+          ] },
+        { typ: 'schreiben',
+          frage: 'Identifizieren Sie am Verlauf der Vitalzeichen Hinweise auf eine innere Blutung. Begründen Sie, ob Sie weiter beobachten, nachmessen oder einen Notfall melden.',
+          fall: 'Herr Kaya (34) hatte gestern einen Autounfall, der Gurt hat stark auf seinen Bauch gedrückt. 14:00 Uhr: Puls 80/min, RR 126/80 · 15:00 Uhr: Puls 94/min, RR 124/86 · 15:30 Uhr: Puls 108/min, RR 118/90 mmHg. Er ist blass und unruhig: „Mein Bauch tut weh. Und ich hab so Durst.“',
+          muster: [
+            'Der Puls steigt von Messung zu Messung: 80 → 94 → 108/min.',
+            'Der Abstand zwischen oberem und unterem Blutdruckwert wird kleiner: 46 → 38 → 28 mmHg.',
+            'Dazu kommen Blässe, Unruhe, Durst und Bauchschmerzen – Hinweise auf eine innere Blutung mit Volumenmangel.',
+            'Ich melde einen Notfall: Die Werte zeigen einen Trend über mehrere Messungen, und er hat Beschwerden. Ich rufe sofort die Ärztin oder den Arzt und lasse ihn nicht allein. Junge Menschen gleichen lange aus – der Blutdruck fällt erst spät.'
+          ],
+          checkliste: [
+            'Den Puls-Verlauf mit Werten genannt?',
+            'Den kleiner werdenden Abstand der Blutdruckwerte erkannt?',
+            'Weitere Zeichen aus dem Fall genannt?',
+            'Eine klare Entscheidung (Notfall melden) begründet?'
           ] }
       ]
     },
@@ -506,11 +571,19 @@ var CHALLENGE_FRAGEN = {
             'Er greift sich mit beiden Händen an den Hals. Seine Lippen werden bläulich.'
           ],
           richtig: [4, 5],
-          erklaerung: 'Z. 3 zeigt eine leichte Verlegung (kräftiger Husten, er kann sprechen). Z. 4–5: schwacher Husten, kann nicht sprechen, Griff an den Hals, Zyanose = schwer.' }
+          erklaerung: 'Z. 3 zeigt eine leichte Verlegung (kräftiger Husten, er kann sprechen). Z. 4–5: schwacher Husten, kann nicht sprechen, Griff an den Hals, Zyanose = schwer.' },
+        { typ: 'auswahl',
+          frage: 'Ein Kind hat eine **Knopfbatterie** verschluckt. Es atmet normal und hustet nicht. Was ist richtig?',
+          antworten: [
+            'sofort ärztlich abklären lassen – auch ohne Atemnot',
+            'abwarten, denn ohne Atemnot ist eine Ingestion harmlos',
+            'Rückenschläge geben, damit die Batterie wieder herauskommt',
+            'mit dem Finger im Mund nach der Batterie suchen'
+          ] }
       ],
       schreiben: [
         { typ: 'schreiben',
-          frage: 'Unterscheiden Sie anhand der Situation eine leichte von einer schweren Atemwegsverlegung.',
+          frage: 'Die Atemwegsverlegung von Herrn Roth verändert sich innerhalb von 20 Sekunden. Unterscheiden Sie die beiden Phasen: Woran erkennen Sie jeweils, wie schwer die Verlegung ist?',
           fall: 'Herr Roth (80) isst ein Wurstbrot. Plötzlich hustet er kräftig und laut und sagt: „Geht schon …“ Nach etwa 20 Sekunden wird sein Husten leise und kraftlos. Er kann nicht mehr sprechen, greift sich an den Hals, seine Lippen werden bläulich.',
           muster: [
             'Leichte Verlegung: Herr Roth hustet zu Beginn kräftig und laut und kann sprechen („Geht schon …“) – er bekommt noch Luft.',
@@ -521,7 +594,7 @@ var CHALLENGE_FRAGEN = {
             'Jede Form mit dem Fall verknüpft?'
           ] },
         { typ: 'schreiben',
-          frage: 'Beschreiben Sie Ihr Vorgehen bei einem 82-jährigen Bewohner mit einer schweren Atemwegsverlegung, bis der Fremdkörper entfernt ist.',
+          frage: 'Ein Bewohner (82) kann nach einem Bissen nicht mehr husten und nicht mehr sprechen. Beschreiben Sie Schritt für Schritt, wie Sie ihm helfen – auch, was Sie tun, wenn er bewusstlos wird.',
           muster: [
             'Laut um Hilfe rufen, Notruf veranlassen.',
             'Neben und etwas hinter ihn stellen, den Oberkörper nach vorn beugen und stützen: bis zu 5 kräftige Schläge mit dem Handballen zwischen die Schulterblätter.',
