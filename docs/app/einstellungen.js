@@ -56,6 +56,7 @@ var EINSTELLUNGEN = {
   listen: [
     { kennung: 'kb1-notfall', ordner: 'kb1-notfall', titel: 'KB I – Notfallsituationen', kurz: 'KB I' },
     { kennung: 'kb2-notfall', ordner: 'kb2-notfall', titel: 'KB II – Kommunikation in Notfall- und Krisensituationen', kurz: 'KB II' },
+    { kennung: 'eth-notfall', ordner: 'eth-notfall', titel: 'ETH – Glaube, Krise und Bewältigung', kurz: 'ETH' },
     { kennung: 'kb1-diabetes', ordner: 'kb1-diabetes', titel: 'KB I – Diabetes mellitus', kurz: 'KB I' },
     { kennung: 'kb2-beratung', ordner: 'kb2-beratung', titel: 'KB II – Beratung', kurz: 'KB II' }
   ],
@@ -255,6 +256,13 @@ var EINSTELLUNGEN = {
       'SAFER: Stabilisierung, Anerkennen, Fördern des Verstehens, Ermutigung, Rückkehr oder Weitervermittlung.',
       'Verständnis offen prüfen: „Was haben Sie verstanden?“ statt „Haben Sie das verstanden?“',
       'NURSE: Naming, Understanding, Respecting, Supporting, Exploring – erst das Gefühl, dann die Information.'
+    ],
+    'eth-notfall': [
+      'Oser und Gmünder Stufe 2: „Ich gebe, damit du gibst“ – Gott belohnt oder bestraft.',
+      'Spiralmodell nach Schuchardt: 8 Phasen in 3 Stadien – von der Ungewissheit bis zur Solidarität.',
+      'Marx: Opium war 1844 vor allem ein Schmerzmittel – Religion tröstet, heilt aber die Ursache nicht.',
+      'Ob Glaube heilsam oder belastend wirkt, hängt von Person, Situation und Art des Glaubens ab.',
+      'Notfallseelsorge hilft nach schweren Notfällen – unabhängig von der Religion, über die Leitstelle 112.'
     ],
     'kb1-diabetes': [
       'Hypoglykämie: Blutzucker unter 70 mg/dl – Hyperglykämie: über 180 mg/dl.',
