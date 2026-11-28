@@ -103,11 +103,14 @@ async function main() {
     H.pruefe(await p.locator('#klasse-name').textContent() === 'Klasse 3BFP2/2', 'gewählte Klasse wird angezeigt');
     H.pruefe(/\?k=3bfp2-2$/.test(p.url()), 'Adresse merkt die Klasse', p.url());
     const kacheln = await p.locator('#wahl-liste button .titel').allTextContents();
-    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Diabetes Run!']),
-      'Listen: Challenge KB I, Challenge KB II, Diabetes Run!', kacheln);
+    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Diabetes Run!']),
+      'Listen: je Kartensatz eine Challenge, dazu Diabetes Run!', kacheln);
+    const unter = await p.locator('#wahl-liste button .unter').allTextContents();
+    H.pruefe(new Set(unter).size === unter.length && unter.includes('Notfallsituationen') && unter.includes('Diabetes mellitus'),
+      'gleich benannte Challenges unterscheiden sich am Untertitel (Thema)', unter);
     H.pruefe(await p.locator('#los').isDisabled(), 'Start erst nach Auswahl der Liste');
     H.pruefe(await p.locator('#nutzung-link').getAttribute('href') === 'nutzung.html?k=3bfp2-2', 'Knopf zur Nutzungsübersicht – nur für diese Klasse');
-    await p.click('#wahl-liste button:has-text("Klausur-Challenge KB I")');
+    await p.click('#wahl-liste button:has-text("Diabetes mellitus")');
     H.pruefe(await p.locator('#wahl-liste button[aria-checked="true"] .titel').textContent() === 'Klausur-Challenge KB I', 'gewählte Liste markiert');
     await p.screenshot({ path: path.join(ERGEBNISSE, 'siegerehrung-auswahl.png') });
     const startZeit = Date.now();
@@ -180,7 +183,7 @@ async function main() {
 
     // Leere Liste
     await p.click('#zurueck');
-    await p.click('#wahl-liste button:has-text("Klausur-Challenge KB II")');
+    await p.click('#wahl-liste button:has-text("Beratung")');
     await p.click('#los');
     await p.waitForFunction(() => /Noch keine Einträge/.test(document.getElementById('leer').textContent));
     H.pruefe(await p.locator('#podest').isHidden() && await p.locator('#leer').isVisible(), 'leere Liste: freundlicher Hinweis statt Treppchen');

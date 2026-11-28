@@ -54,6 +54,8 @@ var EINSTELLUNGEN = {
   // Eine Highscore-Liste je Kartensatz (und je Klasse). kennung = speicherName in karten.js,
   // ordner = Ordner des Kartensatzes in docs/
   listen: [
+    { kennung: 'kb1-notfall', ordner: 'kb1-notfall', titel: 'KB I – Notfallsituationen', kurz: 'KB I' },
+    { kennung: 'kb2-notfall', ordner: 'kb2-notfall', titel: 'KB II – Kommunikation in Notfall- und Krisensituationen', kurz: 'KB II' },
     { kennung: 'kb1-diabetes', ordner: 'kb1-diabetes', titel: 'KB I – Diabetes mellitus', kurz: 'KB I' },
     { kennung: 'kb2-beratung', ordner: 'kb2-beratung', titel: 'KB II – Beratung', kurz: 'KB II' }
   ],
@@ -237,6 +239,21 @@ var EINSTELLUNGEN = {
 
   // Nach jedem „Game over“ erscheint zufällig einer dieser Sätze (aus den Ich-kann-Listen)
   wusstestDu: {
+    'kb1-notfall': [
+      'Schockindex = Puls : systolischer Blutdruck. Über 1 ist ein Warnzeichen.',
+      'Der Blutdruck fällt im Schock erst spät – achten Sie früh auf Puls, Haut und Unruhe.',
+      'Lagerung nach Leitsymptom: Atemnot → Oberkörper hoch, Schock ohne Atemnot → Beine hoch.',
+      'Bei Anaphylaxie ist Adrenalin i. m. das Mittel der ersten Wahl – nach Anordnung oder SOP.',
+      'Merkwort Blutstillung: NA DANN – Nicht selbst verletzen, Auf die Wunde drücken, Druckverband, Abbinden, Notieren, Nicht allein lassen.',
+      'Wer laut rufen kann, bekommt Luft. Nicht auf blaue Lippen warten!'
+    ],
+    'kb2-notfall': [
+      'Die fünf Wirkprinzipien nach Hobfoll et al.: Sicherheit, Beruhigung, Selbstwirksamkeit, Verbundenheit, Hoffnung.',
+      'Basisregel 1 nach Lasogga und Gasch: Sage, dass du da bist und dass etwas geschieht.',
+      'SAFER: Stabilisierung, Anerkennen, Fördern des Verstehens, Ermutigung, Rückkehr oder Weitervermittlung.',
+      'Verständnis offen prüfen: „Was haben Sie verstanden?“ statt „Haben Sie das verstanden?“',
+      'NURSE: Naming, Understanding, Respecting, Supporting, Exploring – erst das Gefühl, dann die Information.'
+    ],
     'kb1-diabetes': [
       'Hypoglykämie: Blutzucker unter 70 mg/dl – Hyperglykämie: über 180 mg/dl.',
       'Bei einer Hypoglykämie: schnell wirksame Kohlenhydrate geben (z. B. Traubenzucker, Saft) und nach ca. 30 min den BZ kontrollieren.',
