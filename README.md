@@ -6,6 +6,8 @@ Smartphone mit Karteikarten (ähnlich wie Quizlet): **vorne die Kompetenz, hinte
 
 | Kartensatz | Adresse (QR-Code) |
 |---|---|
+| KB I – Notfallsituationen (Klausur 15.12.2026), 76 Karten | https://klawittersven-arch.github.io/lernkarten/kb1-notfall/ |
+| KB II – Kommunikation in Notfall- und Krisensituationen (Klausur 15.12.2026), 70 Karten | https://klawittersven-arch.github.io/lernkarten/kb2-notfall/ |
 | KB I – Diabetes mellitus (Klausur 09.11.2026), 77 Karten | https://klawittersven-arch.github.io/lernkarten/kb1-diabetes/ |
 | KB II – Beratung (Klausur 09.11.2026), 81 Karten | https://klawittersven-arch.github.io/lernkarten/kb2-beratung/ |
 
@@ -78,8 +80,10 @@ ihrer Klasse; oben in der App steht „Klasse 3BFP2/1“.
 
 | | 3BFP2/1 | 3BFP2/2 |
 |---|---|---|
-| KB I | `qr/qr_kb1-diabetes_3bfp2-1.png` | `qr/qr_kb1-diabetes_3bfp2-2.png` |
-| KB II | `qr/qr_kb2-beratung_3bfp2-1.png` | `qr/qr_kb2-beratung_3bfp2-2.png` |
+| KB I Notfall | `qr/qr_kb1-notfall_3bfp2-1.png` | `qr/qr_kb1-notfall_3bfp2-2.png` |
+| KB II Notfall | `qr/qr_kb2-notfall_3bfp2-1.png` | `qr/qr_kb2-notfall_3bfp2-2.png` |
+| KB I Diabetes | `qr/qr_kb1-diabetes_3bfp2-1.png` | `qr/qr_kb1-diabetes_3bfp2-2.png` |
+| KB II Beratung | `qr/qr_kb2-beratung_3bfp2-1.png` | `qr/qr_kb2-beratung_3bfp2-2.png` |
 
 - **Handy ohne Klasse:** Kennt ein Handy noch keine Klasse (z. B. App über den Startbildschirm des
   iPhones geöffnet – der hat einen eigenen Speicher –, Link ohne Klasse weitergeleitet bekommen oder
@@ -331,6 +335,7 @@ docs/                       ← alles, was GitHub Pages veröffentlicht
     fragen.js               ← Aufgabenpool der Klausur-Challenge
     index.html, manifest.json, sw.js (Offline-Speicher)
   kb2-beratung/             ← Kartensatz KB II – Beratung (gleicher Aufbau)
+  kb1-notfall/, kb2-notfall/ ← Kartensätze Themenblock 2 Notfallsituationen (Klausur 15.12.2026)
 qr/                         ← QR-Codes (PNG)
 werkzeuge/qr_erzeugen.py    ← erzeugt QR-Codes und setzt sie in die Ich-kann-Liste
 werkzeuge/highscore-apps-script.gs ← Skript für die Google-Tabelle (Highscore)

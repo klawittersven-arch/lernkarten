@@ -12,7 +12,9 @@ const ERGEBNISSE = path.join(__dirname, 'ergebnisse');
 // Erwartete Kartensätze (neuer Kartensatz → hier eine Zeile ergänzen)
 const SAETZE = [
   { ordner: 'kb1-diabetes', themen: 11, karten: 77, hinweis: true },
-  { ordner: 'kb2-beratung', themen: 7, karten: 81, hinweis: true }
+  { ordner: 'kb1-notfall', themen: 5, karten: 76, hinweis: true },
+  { ordner: 'kb2-beratung', themen: 7, karten: 81, hinweis: true },
+  { ordner: 'kb2-notfall', themen: 4, karten: 70, hinweis: true }
 ];
 
 function kartenLaden(ordner) {
