@@ -22,12 +22,19 @@ Highscore-Listen: https://klawittersven-arch.github.io/lernkarten/highscore/
 - Auf der Startseite: Themen einzeln an- und abwählen, „Karten mischen“, Lernstand pro
   Thema. Eine angefangene Runde lässt sich später fortsetzen.
 - **Belohnung:** Wer alle Karten eines Satzes einmal durchgegangen ist, schaltet eine Runde des
-  Spiels „Diabetes Run!“ frei – siehe unten.
+  Spiels „Notfall-Run!“ frei – siehe unten.
 - **Datenschutz:** keine Anmeldung, keine Cookies, keine fremden Schriften. Der Lernstand liegt nur
   im Browser des Handys. Nach dem ersten Aufruf funktioniert alles auch offline. Nur wer nach einer
   Spielrunde seinen Namen einträgt, sendet Name und Punkte an die Highscore-Liste (Ihre Google-Tabelle).
 
-## Spielrunden „Diabetes Run!“ und Highscore-Listen
+## Spielrunden „Notfall-Run!“ und Highscore-Listen
+
+Seit Themenblock 2 heißt das Spiel **„KBS Notfall-Run!“**: Grafik wie in der KÖRPERWELTEN-Challenge
+(Nachtdienst mit Mond und Sternen, Krankenhaus im Hintergrund; Notfallkoffer, Defi-Koffer, Leitkegel,
+Notfallwagen und Schlaglöcher überspringen, unter Rauch ducken, über den Rettungswagen mit Doppelsprung).
+Die Spielmechanik ist unverändert wie beim früheren „Diabetes Run!“ (Tempo, Dichte, Abstände, Punkte).
+Tag oder Nacht: `tageszeit` in `docs/app/einstellungen.js` (`'nacht'` oder `'tag'`), zum Ausprobieren
+`…/spiel/?satz=kb1-notfall&tag=1`.
 
 - **Freischalten:** Jede Karte zählt +1, wenn sie umgedreht und dann mit „Gewusst“ oder
   „Noch nicht“ bewertet wurde – auch wiederholte Karten, egal ob gewusst oder nicht (Fleiß zählt,
@@ -37,11 +44,11 @@ Highscore-Listen: https://klawittersven-arch.github.io/lernkarten/highscore/
   zu sehen waren (`mindestSekundenJeSeite`). Wer eine Karte ohne Umdrehen bewertet, sieht kurz den
   Hinweis, dass sie so nicht zählt. „Zurück“ nimmt auch die Zählung zurück. KB I und KB II zählen getrennt.
 - **Nicht zu übersehen:** Sobald die 50. Karte bewertet ist, erscheint bildschirmfüllend
-  „Super! … Zur Belohnung dürfen Sie jetzt eine Runde „Diabetes Run!“ spielen …“ mit den Knöpfen
+  „Super! … Zur Belohnung dürfen Sie jetzt eine Runde „Notfall-Run!“ spielen …“ mit den Knöpfen
   „🎮 Jetzt spielen“ und „Nein, danke – weiterlernen“. Wurde die App vorher geschlossen, erscheint die
   Gratulation beim nächsten Öffnen. Beim Lernen zeigt die Kopfzeile „🎮 noch x Karten bis zur
   Spielrunde“ – sie zählt mit jeder Karte eins herunter. Auf der Startseite zeigt der Kasten
-  „🎮 Belohnungsspiel: Diabetes Run!“ den Fortschritt („x von 50 Karten“) und freie Runden.
+  „🎮 Belohnungsspiel: Notfall-Run!“ den Fortschritt („x von 50 Karten“) und freie Runden.
 - **Spielen:** Jede freie Runde lässt sich genau einmal spielen. Danach tragen sich die SuS mit
   Vorname und erstem Buchstaben des Nachnamens ein („Mia S.“).
 - **Highscore:** eine Liste je Kartensatz, je Name zählt die beste Runde. Erreichbar über den
@@ -64,8 +71,8 @@ Reaktionszeit beim Menschen mit Entscheidung „springen oder ducken?“ ca. 0,3
 | 4:00 | 700 px/s | 66 | 0,28 s | kaum noch zu schaffen |
 | 5:00 | 840 px/s | 67 | 0,21 s | praktisch unmöglich |
 
-Ab 30 Sekunden steigen Tempo, Zahl der Hindernisse und der Anteil schwieriger Abfolgen (Lkw mit
-Doppelsprung, Schlaglöcher, Hindernis mit Wespenschwarm dahinter) gleichmäßig bis zur 4. Minute;
+Ab 30 Sekunden steigen Tempo, Zahl der Hindernisse und der Anteil schwieriger Abfolgen (Rettungswagen mit
+Doppelsprung, Schlaglöcher, Hindernis mit Rauch dahinter) gleichmäßig bis zur 4. Minute;
 danach wird nur noch das Tempo höher. Jedes Muster bleibt mit der richtigen Eingabe machbar.
 Stellschrauben: Funktion `muster()` und die Konstanten darüber in `docs/spiel/spiel.js`.
 (Die Fassung im Repository `kb2-beratung` für den Unterricht endet weiterhin nach etwa 2 Minuten.)
@@ -155,7 +162,7 @@ Google-Tabelle legt das Skript beim ersten Aufruf das Blatt **„Nutzung (anonym
 |---|---|---|---|---|---|
 | Mo., 19.10.2026 | kb1-diabetes | 3bfp2-1 | Lernkarten | 23 | 9 |
 
-- **Bereich:** Lernkarten, Klausur-Challenge oder Diabetes Run!
+- **Bereich:** Lernkarten, Klausur-Challenge oder Diabetes Run! (so heißt der Bereich im Apps Script weiterhin – gemeint ist das Spiel)
 - **Aufrufe:** wie oft die Seite geöffnet wurde; dasselbe Handy zählt höchstens alle 30 Minuten einmal.
 - **Geräte:** wie viele verschiedene Handys an diesem Tag – ungefähr die Zahl der SuS, die geübt haben.
 - **Gesendet** werden nur Kartensatz, Klasse, Bereich und ob das Handy heute zum ersten Mal zählt –
@@ -197,7 +204,7 @@ getrennt von „Nutzung (anonym)“, damit eigene Auswertungen dort unverändert
 
 - **Bildschirm 1 „Welche Klasse?“:** 3BFP2/1 oder 3BFP2/2. Die Klasse wird bei jedem Öffnen neu gefragt.
 - **Bildschirm 2 „Siegerehrung“:** Liste wählen (Klausur-Challenge KB I, Klausur-Challenge KB II,
-  Minispiel Diabetes Run!), dann „🏆 Siegerehrung starten“. Die zuletzt gewählte Liste ist vorausgewählt;
+  Minispiel Notfall-Run!), dann „🏆 Siegerehrung starten“. Die zuletzt gewählte Liste ist vorausgewählt;
   „Klasse wechseln“ führt zurück zu Bildschirm 1.
 - **Siegerehrung:** Siegertreppchen 2 – 1 – 3, Pokal neben dem Namen auf Platz 1, darunter die Plätze 4–12.
   Die Plätze werden zügig nacheinander enthüllt (Platz 1 zuletzt, nach knapp 2 Sekunden, mit Konfetti). Tasten: **F** Vollbild,
@@ -205,7 +212,7 @@ getrennt von „Nutzung (anonym)“, damit eigene Auswertungen dort unverändert
   rechts verschwinden nach 3 Sekunden ohne Mausbewegung.
 - **Direkt-Link** für eine Liste (z. B. als Lesezeichen): `…/siegerehrung/?k=3bfp2-1&l=kb1-diabetes-challenge`
   (`l` = `kb1-diabetes-challenge`, `kb2-beratung-challenge` oder `diabetes-run`).
-- **Diabetes Run!** fasst die Spiel-Listen beider Kartensätze zusammen (je Name die beste Runde).
+- **Notfall-Run!** fasst die Spiel-Listen aller Kartensätze zusammen (je Name die beste Runde).
 - **„📊 Nutzung der App ansehen“** (`…/siegerehrung/nutzung.html?k=3bfp2-1`) zeigt **nur die gewählte Klasse**
   – kein Klassenvergleich: Zahl der Aufrufe und ein Säulendiagramm „Aufrufe pro Tag“ (alle Bereiche
   zusammen), mit Filtern für Zeitraum und Kartensatz, Tooltip beim Zeigen auf einen Tag und Tabellenansicht.
@@ -252,7 +259,7 @@ Auf der Startseite beider Kartensätze steht ein Knopf **„🏁 Klausur-Challen
   verrät (höchstens 20 % länger als die längste falsche, und nur selten die längste).
 - Danach Eintrag in eine **eigene Highscore-Liste je Klasse** (Tabellenblätter
   `kb1-diabetes-challenge-3bfp2-1` usw.). Auf der Highscore-Seite wechseln die Reiter
-  „🎮 Diabetes Run!“ / „🏁 Klausur-Challenge“. Zurücksetzen mit
+  „🎮 Notfall-Run!“ / „🏁 Klausur-Challenge“. Zurücksetzen mit
   `…/highscore/?liste=kb1-diabetes&art=challenge&klasse=3bfp2-1&zuruecksetzen=SCHLÜSSEL`.
 - **Aufgaben ändern:** `docs/<kartensatz>/fragen.js` – Anleitung oben in der Datei
   (bei Auswahlaufgaben ist immer die erste Antwort die richtige).
@@ -326,7 +333,7 @@ docs/                       ← alles, was GitHub Pages veröffentlicht
   app/                      ← gemeinsame Programmlogik und Gestaltung
     einstellungen.js        ← Spielrunden und Highscore: Einstellungen und Texte
     lernkarten.js, lernkarten.css, highscore.js, icon-192.png, icon-512.png
-  spiel/                    ← „Diabetes Run!“ (spiel/?satz=kb1-diabetes)
+  spiel/                    ← „Notfall-Run!“ (spiel/?satz=kb1-notfall)
   challenge/                ← Klausur-Challenge (challenge/?satz=kb1-diabetes)
   highscore/                ← Highscore-Listen (highscore/?liste=kb1-diabetes)
   siegerehrung/             ← Siegerehrung am Beamer und Nutzungsübersicht (nur Lehrkraft)

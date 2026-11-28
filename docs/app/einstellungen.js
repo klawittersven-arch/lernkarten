@@ -1,5 +1,5 @@
 /* =====================================================================
- * EINSTELLUNGEN – Spielrunden „Diabetes Run!“ und Highscore-Listen
+ * EINSTELLUNGEN – Spielrunden „Notfall-Run!“ und Highscore-Listen
  * (gilt für alle Kartensätze)
  * =====================================================================
  * Ändern Sie nur die Werte rechts vom Doppelpunkt.
@@ -81,7 +81,7 @@ var EINSTELLUNGEN = {
     klasseFrageOhne: 'Ohne Klasse weiter',
 
     // Kasten auf der Startseite der Lernkarten
-    spielTitel: 'Belohnungsspiel: Diabetes Run!',
+    spielTitel: 'Belohnungsspiel: Notfall-Run!',
     spielFreiEine: '1 Spielrunde frei!',
     spielFreiMehr: '{x} Spielrunden frei!',
     spielLos: 'Jetzt spielen',
@@ -94,7 +94,7 @@ var EINSTELLUNGEN = {
 
     // Gratulation (bildschirmfüllend), sobald alle Karten einmal durchgegangen sind
     belohnungTitel: 'Super!',
-    belohnungText: 'Sie haben {n} Lernkarten von „{satz}“ angeschaut. Zur Belohnung dürfen Sie jetzt eine Runde „Diabetes Run!“ spielen und sich in die Highscore-Liste eintragen!',
+    belohnungText: 'Sie haben {n} Lernkarten von „{satz}“ angeschaut. Zur Belohnung dürfen Sie jetzt eine Runde „Notfall-Run!“ spielen und sich in die Highscore-Liste eintragen!',
     belohnungMehr: 'Sie haben {x} Spielrunden frei.',
     belohnungStart: '🎮 Jetzt spielen',
     belohnungSpaeter: 'Nein, danke – weiterlernen',
@@ -102,9 +102,11 @@ var EINSTELLUNGEN = {
     highscoreLink: '🏆 Highscore-Liste',
 
     // Spielseite
-    titel: 'KBS Diabetes Run!',
+    titel: 'KBS Notfall-Run!',
+    // 'nacht' (wie in der KÖRPERWELTEN-Challenge) oder 'tag'
+    tageszeit: 'nacht',
     logoAlt: 'Logo der Schule',
-    spielidee: 'Diese Hohenloher Pflegekraft ist auf Tour durchs schöne Ländle, doch der Zeitplan ist eng – und es lauern zahlreiche Gefahren, nicht nur für ihren Blutzucker! Verlockende Kuchen, Weinkisten, Rollatoren, Pflegewagen und Schlaglöcher überspringen, unter Wespenschwärmen durchducken, und für den Lkw braucht es einen Doppelsprung.',
+    spielidee: 'Nachtdienst! Die Hohenloher Pflegekraft eilt zu einem Notfall – doch unterwegs liegt einiges im Weg. Notfallkoffer, Defi-Koffer, Leitkegel, Notfallwagen und Schlaglöcher überspringen. Bei Rauch ducken – Rauch steigt nach oben! Und für den Rettungswagen braucht es einen Doppelsprung.',
     freiEine: 'Sie haben 1 Spielrunde frei ({satz}).',
     freiMehr: 'Sie haben {x} Spielrunden frei ({satz}).',
     losHinweis: '„Los geht’s!“ startet die Runde – danach ist sie verbraucht.',
@@ -207,9 +209,9 @@ var EINSTELLUNGEN = {
 
     // Highscore-Seite
     highscoreTitel: 'Highscore',
-    highscoreUntertitel: 'Diabetes Run! – Spielrunden aus den Lernkarten',
+    highscoreUntertitel: 'Notfall-Run! – Spielrunden aus den Lernkarten',
     highscoreUntertitelChallenge: 'Klausur-Challenge – Aufgaben aus der Ich-kann-Liste',
-    reiterSpiel: '🎮 Diabetes Run!',
+    reiterSpiel: '🎮 Notfall-Run!',
     reiterChallenge: '🏁 Klausur-Challenge',
     highscoreLeerChallenge: 'Noch keine Einträge – machen Sie die erste Challenge!',
     highscoreHinweisChallenge: 'Je Name zählt die beste Challenge.',

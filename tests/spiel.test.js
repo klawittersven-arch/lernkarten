@@ -1,4 +1,4 @@
-/* Spielrunden „Diabetes Run!“ und Highscore-Listen:
+/* Spielrunden „Notfall-Run!“ und Highscore-Listen:
  * 1. das Google-Apps-Script (lokal mit nachgebauter Tabelle)
  * 2. Freischaltung in den Lernkarten, Spiel, Eintragen, Highscore-Seite, Zurücksetzen,
  *    Warteschlange ohne Verbindung, Offline-Start des Spiels. */
@@ -193,7 +193,7 @@ function kartenIds(ordner) {
   p.on('dialog', (d) => d.accept());
   await p.goto(basis + 'kb1-diabetes/');
   H.pruefe(await p.locator('#spiel-box').isVisible(), 'Startseite zeigt den Spiel-Kasten');
-  H.pruefe((await p.locator('#spiel-titel').innerText()) === 'Belohnungsspiel: Diabetes Run!', 'Titel „Belohnungsspiel: Diabetes Run!“');
+  H.pruefe((await p.locator('#spiel-titel').innerText()) === 'Belohnungsspiel: Notfall-Run!', 'Titel „Belohnungsspiel: Notfall-Run!“');
   H.pruefe((await p.locator('#spiel-text').innerText()) === 'Bis zur nächsten Runde: 0 von 50 Karten', 'Fortschritt: „Bis zur nächsten Runde: 0 von 50 Karten“');
   H.pruefe((await p.locator('#spiel-regel').innerText()).startsWith('Für je 50 angeschaute Lernkarten dürfen Sie zur Belohnung eine Runde spielen'), 'Regel: je 50 angeschaute Karten eine Runde');
   H.pruefe(await p.locator('#spiel-los').isHidden(), 'ohne Freischaltung kein „Jetzt spielen“');

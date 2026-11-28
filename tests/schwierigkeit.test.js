@@ -1,4 +1,4 @@
-/* Schwierigkeit von „Diabetes Run!“ messen.
+/* Schwierigkeit von „Notfall-Run!“ messen.
  *
  * Für mehrere Zeitpunkte eines Laufs wird jedes Hindernis-Muster, das das Spiel zu diesem
  * Zeitpunkt erzeugen kann, in seiner schwersten Form aufgebaut (kleinste Abstände, breiteste
@@ -28,7 +28,7 @@ function suchen({ sekunde, muster, typ, raster }) {
   let x = 324 - X0;
   muster.forEach((m, i) => {
     if (i > 0) x += m.abstandS * v;
-    const breite = m.art === 'loch' ? m.breite : (m.art === 'lkw' ? Math.max(72, Math.round(v * 0.5)) : S.breite(m.art));
+    const breite = m.art === 'loch' ? m.breite : (m.art === 'rtw' ? Math.max(72, Math.round(v * 0.5)) : S.breite(m.art));
     hind.push({ art: m.art, abstand: x, breite, sichtbar: Math.max(0, (x + X0 - B) / v) });
     x += breite;
   });
@@ -64,7 +64,7 @@ function suchen({ sekunde, muster, typ, raster }) {
       bereich(t1 + 0.1, ankunft[1] + 0.1).forEach((t2) =>
         versuch([{ t: t1, springen: true }, { t: t2, springen: true }], [t1, t2]));
     });
-  } else if (typ === 'lkw-ducken') {            // Doppelsprung über den Lkw, dann unter den Schwarm ducken
+  } else if (typ === 'rtw-ducken') {            // Doppelsprung über den Rettungswagen, dann unter dem Rauch ducken
     const r2 = 1 / 30;
     bereich(ankunft[0] - 0.4, ankunft[0] + 0.1).forEach((t1) =>
       [0.2, 0.25, 0.3, 0.35].forEach((d) => {
@@ -94,7 +94,7 @@ function suchen({ sekunde, muster, typ, raster }) {
   let fehler = 0, pruefungen = 0;
   const pruefe = (ok, text, d) => { pruefungen++; if (!ok) fehler++; log((ok ? '  ✓ ' : '  ✗ ') + text + (ok || d === undefined ? '' : '  → ' + JSON.stringify(d))); };
 
-  log('Schwierigkeit von „Diabetes Run!“ (schwerstes Muster je Zeitpunkt)');
+  log('Schwierigkeit von „Notfall-Run!“ (schwerstes Muster je Zeitpunkt)');
   log('Zeit   Tempo     Sichtbar*  knappste Reaktionszeit (Muster)              alle machbar?');
   const ergebnisse = [];
   for (const sekunde of ZEITPUNKTE) {
@@ -104,30 +104,30 @@ function suchen({ sekunde, muster, typ, raster }) {
     const h = P ? P.h : (sekunde < 30 ? 0 : Math.min(1, (sekunde - 30) / 60));
     const schwer = sekunde >= 30;
     const lochMax = P ? P.lochMax : 26 + 14 + 46 * h;
-    const kombiWespe = P ? P.kombiWespe : 0.50 - 0.12 * h;
+    const kombiRauch = P ? P.kombiRauch : 0.50 - 0.12 * h;
     const kombiLoch = P ? P.kombiLoch : 0.42 - 0.12 * h;
     const abstandMin = P ? P.abstandMin : Math.max(110 / v, 0.85 - 0.4 * h);
     const muster = [
-      ['Kuchen', [{ art: 'kuchen' }], 'springen'],
-      ['Weinkiste', [{ art: 'weinkiste' }], 'springen'],
-      ['Rollator', [{ art: 'rollator' }], 'springen'],
-      ['Pflegewagen', [{ art: 'pflegewagen' }], 'springen'],
-      ['Wespenschwarm', [{ art: 'schwarm' }], 'ducken'],
-      ['Hindernis → Wespen (Abstand)', [{ art: 'weinkiste' }, { art: 'schwarm', abstandS: abstandMin }], 'springen-ducken'],
-      ['Wespen → Hindernis (Abstand)', [{ art: 'schwarm' }, { art: 'weinkiste', abstandS: abstandMin }], 'ducken-springen'],
-      ['Hindernis → Hindernis (Abstand)', [{ art: 'pflegewagen' }, { art: 'rollator', abstandS: abstandMin }], 'springen-springen']
+      ['Notfallkoffer', [{ art: 'notfallkoffer' }], 'springen'],
+      ['Defi', [{ art: 'defi' }], 'springen'],
+      ['Leitkegel', [{ art: 'leitkegel' }], 'springen'],
+      ['Notfallwagen', [{ art: 'notfallwagen' }], 'springen'],
+      ['Rauch', [{ art: 'rauch' }], 'ducken'],
+      ['Hindernis → Rauch (Abstand)', [{ art: 'defi' }, { art: 'rauch', abstandS: abstandMin }], 'springen-ducken'],
+      ['Rauch → Hindernis (Abstand)', [{ art: 'rauch' }, { art: 'defi', abstandS: abstandMin }], 'ducken-springen'],
+      ['Hindernis → Hindernis (Abstand)', [{ art: 'notfallwagen' }, { art: 'leitkegel', abstandS: abstandMin }], 'springen-springen']
     ];
     if (schwer) {
       muster.push(
         ['Schlagloch (breitestes)', [{ art: 'loch', breite: Math.round(lochMax) }], 'springen'],
-        ['KBS-Lkw', [{ art: 'lkw' }], 'doppelsprung'],
-        ['Kombi Hindernis + Wespen', [{ art: 'weinkiste' }, { art: 'schwarm', abstandS: kombiWespe }], 'springen-ducken'],
-        ['Kombi Hindernis + Loch', [{ art: 'weinkiste' }, { art: 'loch', breite: 44, abstandS: kombiLoch }], 'springen-springen'],
-        ['Lkw → Wespen (Abstand)', [{ art: 'lkw' }, { art: 'schwarm', abstandS: abstandMin }], 'lkw-ducken']
+        ['Rettungswagen', [{ art: 'rtw' }], 'doppelsprung'],
+        ['Kombi Hindernis + Rauch', [{ art: 'defi' }, { art: 'rauch', abstandS: kombiRauch }], 'springen-ducken'],
+        ['Kombi Hindernis + Loch', [{ art: 'defi' }, { art: 'loch', breite: 44, abstandS: kombiLoch }], 'springen-springen'],
+        ['Rettungswagen → Rauch (Abstand)', [{ art: 'rtw' }, { art: 'rauch', abstandS: abstandMin }], 'rtw-ducken']
       );
     }
-    // alte Fassung: ab 100 s nur noch Weinkiste mit Wespenschwarm direkt dahinter
-    if (!M && sekunde >= 100) muster.push(['Schlussphase (alt)', [{ art: 'weinkiste' }, { art: 'schwarm', abstandS: 0.1 }], 'springen-ducken']);
+    // alte Fassung: ab 100 s nur noch Hindernis mit Rauch direkt dahinter
+    if (!M && sekunde >= 100) muster.push(['Schlussphase (alt)', [{ art: 'defi' }, { art: 'rauch', abstandS: 0.1 }], 'springen-ducken']);
     let knappste = { reaktion: Infinity, name: '' };
     const unmachbar = [];
     for (const [name, m, typ] of muster) {
@@ -147,16 +147,16 @@ function suchen({ sekunde, muster, typ, raster }) {
     const summe = [];
     for (let n = 0; n < 20; n++) {
       window.PflegeSprint.ablauf(300, 30).forEach((a, i) => {
-        summe[i] = summe[i] || { bis: a.bis, hindernisse: 0, lkw: 0, loch: 0, kombi: 0 };
-        ['hindernisse', 'lkw', 'loch', 'kombi'].forEach((k) => { summe[i][k] += a[k] / 20 * 2; }); // je Minute
+        summe[i] = summe[i] || { bis: a.bis, hindernisse: 0, rtw: 0, loch: 0, kombi: 0 };
+        ['hindernisse', 'rtw', 'loch', 'kombi'].forEach((k) => { summe[i][k] += a[k] / 20 * 2; }); // je Minute
       });
     }
     return summe;
   }) : [];
   if (dichte.length) {
     log('\nHindernisse je Minute (Mittel aus 20 Läufen)');
-    log('Abschnitt      Hindernisse  davon Lkw  Schlaglöcher  Kombinationen');
-    dichte.forEach((d) => log(`${String(d.bis - 30).padStart(3)}–${String(d.bis).padEnd(3)} s     ${d.hindernisse.toFixed(0).padStart(5)}     ${d.lkw.toFixed(1).padStart(6)}    ${d.loch.toFixed(1).padStart(6)}       ${d.kombi.toFixed(1).padStart(6)}`));
+    log('Abschnitt      Hindernisse  davon RTW  Schlaglöcher  Kombinationen');
+    dichte.forEach((d) => log(`${String(d.bis - 30).padStart(3)}–${String(d.bis).padEnd(3)} s     ${d.hindernisse.toFixed(0).padStart(5)}     ${d.rtw.toFixed(1).padStart(6)}    ${d.loch.toFixed(1).padStart(6)}       ${d.kombi.toFixed(1).padStart(6)}`));
   }
 
   if (M) {
@@ -172,12 +172,12 @@ function suchen({ sekunde, muster, typ, raster }) {
     pruefe(r(300) <= 0.22, `nach 5 Minuten praktisch unmöglich (${r(300)} s)`);
     pruefe(dichte.every((d, i) => i === 0 || d.hindernisse >= dichte[i - 1].hindernisse - 3), 'die Zahl der Hindernisse je Minute steigt stetig',
       dichte.map((d) => Math.round(d.hindernisse)));
-    pruefe(dichte[0].lkw === 0 && dichte[0].loch === 0 && dichte[0].kombi === 0, 'in den ersten 30 Sekunden keine Lkw, Schlaglöcher oder Kombinationen');
-    const anteil = (d) => (d.lkw + d.loch + d.kombi) / d.hindernisse;
+    pruefe(dichte[0].rtw === 0 && dichte[0].loch === 0 && dichte[0].kombi === 0, 'in den ersten 30 Sekunden keine Rettungswagen, Schlaglöcher oder Kombinationen');
+    const anteil = (d) => (d.rtw + d.loch + d.kombi) / d.hindernisse;
     pruefe(anteil(dichte[1]) < anteil(dichte[4]) && anteil(dichte[4]) < anteil(dichte[7]), 'schwierige Hindernisse und Abfolgen werden immer häufiger',
       [1, 4, 7].map((i) => Math.round(100 * anteil(dichte[i])) + ' %'));
     // Gegenprobe: ohne Eingabe scheitert die Figur an jedem Muster (sonst wäre „machbar“ wertlos)
-    const ohne = await p.evaluate(() => ['kuchen', 'weinkiste', 'rollator', 'pflegewagen', 'schwarm', 'loch', 'lkw'].filter((art) =>
+    const ohne = await p.evaluate(() => ['notfallkoffer', 'defi', 'leitkegel', 'notfallwagen', 'rauch', 'loch', 'rtw'].filter((art) =>
       window.PflegeSprint.probe(120, [{ art, abstand: 200, breite: 40 }], [], 2)));
     pruefe(ohne.length === 0, 'Gegenprobe: ohne Springen/Ducken scheitert die Figur an jedem Hindernis', ohne);
     const punkte = await p.evaluate(() => [240, 300, 360].map((s) => window.PflegeSprint.punkteNach(s)));

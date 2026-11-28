@@ -69,7 +69,7 @@
     return klasseFinden(lesen('lernkarten:klasse'));
   })();
 
-  /* Art der Liste: '' = Spiel „Diabetes Run!“, 'challenge' = Klausur-Challenge (eigene Listen) */
+  /* Art der Liste: '' = Spiel „Notfall-Run!“, 'challenge' = Klausur-Challenge (eigene Listen) */
   function artTeil(art) { return art === 'challenge' ? '-challenge' : ''; }
 
   // Name der Highscore-Liste für einen Kartensatz (mit Klasse, falls bekannt),

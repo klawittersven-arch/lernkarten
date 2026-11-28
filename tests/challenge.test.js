@@ -573,7 +573,7 @@ async function alleBeantworten(p, richtig, jedeAufgabe) {
     await p.screenshot({ path: path.join(ERGEBNISSE, 'challenge-highscore.png') });
     await p.click('#reiter-art-spiel');
     await H.bis(async () => (await p.locator('#liste-status').innerText()).startsWith('Noch keine Einträge – spielen'));
-    H.pruefe(!(await p.locator('#liste').innerText()).includes('Ben') && !p.url().includes('art='), 'Reiter „Diabetes Run!“: Spiel-Liste ohne Challenge-Einträge');
+    H.pruefe(!(await p.locator('#liste').innerText()).includes('Ben') && !p.url().includes('art='), 'Reiter „Notfall-Run!“: Spiel-Liste ohne Challenge-Einträge');
 
     console.log('\n== Zurücksetzen nur der Challenge-Liste');
     attrappe.post(JSON.stringify({ aktion: 'eintragen', liste: 'kb1-diabetes-3bfp2-1', name: 'Spiel S.', punkte: 77, geraet: 'abcdefghijk2', lauf: 'spiellauf01', zeit: Date.now() }));

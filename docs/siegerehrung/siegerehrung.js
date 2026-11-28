@@ -15,7 +15,7 @@
   function adresse() { return window.HIGHSCORE_TEST_ADRESSE || E.highscoreAdresse || ''; }
 
   /* ---------- Welche Listen gibt es? ---------- */
-  // Je Kartensatz eine Klausur-Challenge; das Spiel „Diabetes Run!“ fasst alle Kartensätze zusammen
+  // Je Kartensatz eine Klausur-Challenge; das Spiel „Notfall-Run!“ fasst alle Kartensätze zusammen
   var LISTEN = (E.listen || []).map(function (l) {
     var teile = String(l.titel || l.kennung).split(' – ');
     return {
@@ -30,7 +30,7 @@
   LISTEN.push({
     id: 'diabetes-run',
     symbol: '🎮',
-    titel: 'Minispiel Diabetes Run!',
+    titel: 'Minispiel Notfall-Run!',
     untertitel: (E.listen || []).length > 1 ? 'alle Kartensätze zusammen' : '',
     quellen: (E.listen || []).map(function (l) { return l.kennung; }),
     einheit: 'Punkte'

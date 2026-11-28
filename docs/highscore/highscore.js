@@ -16,7 +16,7 @@
   var aktiv = (q && LK.liste(q.get('liste'))) || LISTEN[0];
   var schluessel = q && q.get('zuruecksetzen');
   var KLASSE = LK.klasse();
-  // '' = Spiel „Diabetes Run!“, 'challenge' = Klausur-Challenge
+  // '' = Spiel „Notfall-Run!“, 'challenge' = Klausur-Challenge
   // (eine Adresse mit &art=challenge zeigt immer die Challenge-Liste – wichtig für den Zurücksetzen-Link)
   var art = q && q.get('art') === 'challenge' ? 'challenge' : '';
   var CHALLENGE = !!art || LISTEN.some(function (l) { return LK.challengeAn(l.kennung); });
