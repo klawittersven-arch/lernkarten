@@ -194,7 +194,7 @@
   var T = D.texte;
   var SCHLUESSEL = 'lernkarten:' + (D.speicherName || 'standard');
 
-  // Spielrunden „Diabetes Run!“ (Einstellungen in einstellungen.js, Funktionen in highscore.js)
+  // Spielrunden „Notfall-Run!“ (Einstellungen in einstellungen.js, Funktionen in highscore.js)
   var LK = window.LK;
   var SATZ = D.speicherName || 'standard';
   var SPIEL = !!(LK && LK.spielAn(SATZ));

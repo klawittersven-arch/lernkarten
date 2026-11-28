@@ -103,8 +103,8 @@ async function main() {
     H.pruefe(await p.locator('#klasse-name').textContent() === 'Klasse 3BFP2/2', 'gewählte Klasse wird angezeigt');
     H.pruefe(/\?k=3bfp2-2$/.test(p.url()), 'Adresse merkt die Klasse', p.url());
     const kacheln = await p.locator('#wahl-liste button .titel').allTextContents();
-    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Diabetes Run!']),
-      'Listen: je Kartensatz eine Challenge, dazu Diabetes Run!', kacheln);
+    H.pruefe(JSON.stringify(kacheln) === JSON.stringify(['Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Klausur-Challenge KB I', 'Klausur-Challenge KB II', 'Minispiel Notfall-Run!']),
+      'Listen: je Kartensatz eine Challenge, dazu Notfall-Run!', kacheln);
     const unter = await p.locator('#wahl-liste button .unter').allTextContents();
     H.pruefe(new Set(unter).size === unter.length && unter.includes('Notfallsituationen') && unter.includes('Diabetes mellitus'),
       'gleich benannte Challenges unterscheiden sich am Untertitel (Thema)', unter);
@@ -173,11 +173,11 @@ async function main() {
     await p.click('#zurueck');
     await p.waitForSelector('#auswahl:not([hidden])');
     H.pruefe(/\?k=3bfp2-2$/.test(p.url()) && await p.locator('#klasse-name').textContent() === 'Klasse 3BFP2/2', 'zurück: Listenauswahl, Klasse bleibt');
-    await p.click('#wahl-liste button:has-text("Diabetes Run!")');
+    await p.click('#wahl-liste button:has-text("Notfall-Run!")');
     await p.click('#los');
     await p.waitForSelector('#buehne.zeige-1', { timeout: 8000 });
     const spiel = await p.locator('#podest .platz .name').allTextContents();
-    H.pruefe(spiel.join('|') === 'Ali D.|Jonas P.|Sara L.', 'Diabetes Run!: beide Kartensätze zusammen, je Name die beste Runde', spiel);
+    H.pruefe(spiel.join('|') === 'Ali D.|Jonas P.|Sara L.', 'Notfall-Run!: alle Kartensätze zusammen, je Name die beste Runde', spiel);
     H.pruefe(await p.locator('.platz-1 .punkte').textContent() === '1.500 Punkte', 'beste Runde von Jonas zählt (1.500)');
     H.pruefe(await p.locator('#weitere').isHidden(), 'keine weiteren Plätze → kein leerer Kasten');
 
