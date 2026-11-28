@@ -168,10 +168,6 @@ var CHALLENGE_FRAGEN = {
             'heilsam': ['hat seinen Platz neben Familie und Arbeit', 'Zweifel sind erlaubt', 'verträgt sich mit Medizin'],
             'belastend': ['Regeln bestimmen jede Minute', 'Angst vor dem Austritt', '„Glaube statt Medizin“']
           } },
-        { typ: 'mehrfach',
-          frage: 'Welche gehören zu den **acht Prüffragen**? Tippen Sie alle richtigen an.',
-          richtig: ['Dosis', 'Reinheit', 'Zweck', 'Wechselwirkungen', 'Abhängigkeit'],
-          falsch: ['Preis', 'Geschmack'] },
         { typ: 'zuordnen',
           frage: 'Welche **Prüffrage** passt zu welcher Situation?',
           zuordnung: {

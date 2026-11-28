@@ -184,19 +184,6 @@ var LERNKARTEN = {
             'Er kann **abhängig** machen, Konflikte verstärken oder Entscheidungen erschweren.'
           ] },
         { nr: 5,
-          vorne: 'Ich kann die **acht Prüffragen** *nennen*, an denen man ein Heilmittel von einem Rauschgift unterscheidet.',
-          hinten: [
-            '**Dosis** – Wie viel, wie oft?',
-            '**Reinheit** – Was steckt drin?',
-            '**Zweck** – Wofür wird es genommen?',
-            '**Professionelle Begleitung** – Wer begleitet die Einnahme?',
-            '**Wechselwirkungen** – Wie verträgt es sich mit anderem?',
-            '**Nebenwirkungen** – Was passiert außerdem, und wird darüber gesprochen?',
-            '**Abhängigkeit** – Macht es selbstständiger oder abhängiger?',
-            '**Soziales Stigma** – Wie sieht die Gesellschaft den, der es nimmt?'
-          ],
-          nummeriert: true },
-        { nr: 5,
           vorne: 'Ich kann Heilmittel und Rauschgift mit den **Prüffragen 1–4** *unterscheiden*.',
           hinten: [
             '**Dosis:** genau verordnet ↔ unkontrolliert, die Dosis steigt',
@@ -219,7 +206,7 @@ var LERNKARTEN = {
             'Paracelsus: „Allein die Dosis macht, dass ein Ding kein Gift sei.“',
             'Die Dosis ist aber **nicht die einzige Bedingung** – deshalb gibt es acht Prüffragen.'
           ] },
-        { nr: 6,
+        { nr: 5,
           vorne: 'Ich kann die **Prüffragen 1–4** auf den Glauben übertragen: Woran *identifiziere* ich heilsamen oder belastenden Glauben?',
           hinten: [
             '**Dosis:** hat seinen Platz neben Familie und Arbeit ↔ verdrängt alles, Regeln bestimmen jede Minute',
@@ -227,7 +214,7 @@ var LERNKARTEN = {
             '**Zweck:** Halt, Trost, Sinn, Kraft zum Handeln ↔ Flucht vor Problemen: „Gott regelt das“',
             '**Begleitung:** Seelsorge, Gemeinschaft, Zweifel erlaubt ↔ Leiter mit Eigeninteresse, Kontrolle'
           ] },
-        { nr: 6,
+        { nr: 5,
           vorne: 'Ich kann die **Prüffragen 5–8** auf den Glauben übertragen: Woran *identifiziere* ich heilsamen oder belastenden Glauben?',
           hinten: [
             '**Wechselwirkungen:** verträgt sich mit Medizin und Andersdenkenden ↔ „Glaube statt Medizin“',
@@ -235,31 +222,31 @@ var LERNKARTEN = {
             '**Abhängigkeit:** macht stark, Zweifel und Austritt möglich ↔ Angst vor Austritt, Kontaktabbruch',
             '**Soziales Stigma:** Ansehen sagt nichts über die Wirkung ↔ Ausgrenzung führt zu Rückzug'
           ] },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Herr B. hat Diabetes. Sein Gemeindeleiter rät ihm, das Insulin wegzulassen und stattdessen mehr zu beten.',
           hinten: '**Belastend.** Prüffrage 4 Begleitung: Der Gemeindeleiter handelt wie ein „Dealer“. Prüffrage 5 Wechselwirkungen: Der Glaube verdrängt die Medizin.' },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Herr N. ist seit drei Jahren trocken. Er sagt: „Ich musste lernen, dass ich auf eine höhere Macht angewiesen bin. Das hat mich gerettet.“',
           hinten: '**Heilsam.** Prüffrage 7 Abhängigkeit: Der Glaube hat ihn aus der Sucht geholt und stark gemacht.' },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Eine Gemeinde sagt: „Nur wir haben den reinen Glauben. Wer anders glaubt, ist unrein.“',
           hinten: '**Belastend.** Prüffrage 2 Reinheit: Der Glaube ist „gestreckt“ mit Abwertung und Ausgrenzung anderer.' },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Herr A. (71) liegt vor einer Herz-OP. „Der Imam hat mich besucht. Mit ihm konnte ich über meine Angst vor der Operation sprechen.“',
           hinten: '**Heilsam.** Prüffrage 4 Begleitung: Der Imam begleitet ihn, Herr A. darf über seine Angst sprechen.' },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Herr R. hat starke Schmerzen nach einer Operation. Er lehnt jedes Schmerzmittel ab: „Mein Leiden ist eine Prüfung Gottes. Die muss ich aushalten.“',
           hinten: '**Belastend.** Prüffrage 5 Wechselwirkungen: Der Glaube verdrängt die Medizin. Auch möglich: 6 Nebenwirkungen – er leidet unnötig.' },
-        { nr: 7,
+        { nr: 6,
           vorne: 'Ich kann mit einer passenden **Prüffrage** *begründen*, ob der Glaube hier heilsam oder belastend wirkt:',
           fall: 'Frau P. (38): Ihr Baby liegt auf der Intensivstation. „Meine Gemeinde betet für mich und bringt meiner Familie jeden Tag Essen.“',
           hinten: '**Heilsam.** Prüffrage 4 Begleitung bzw. 3 Zweck: Die Gemeinschaft trägt sie durch die Krise und gibt praktische Hilfe.' },
-        { nr: 8,
+        { nr: 7,
           vorne: 'Ich kann *erklären*, was Karl Marx mit dem Satz „Die Religion ist das **Opium des Volkes**“ meint.',
           hinten: [
             '**Bild:** Opium war 1844 vor allem ein verbreitetes **Schmerz- und Beruhigungsmittel**.',
@@ -268,37 +255,37 @@ var LERNKARTEN = {
           ],
           nummeriert: true,
           hinweis: '„Marx meint, Religion ist eine Droge und macht süchtig“ ist zu kurz – Opium war damals vor allem ein Schmerzmittel.' },
-        { nr: 8,
+        { nr: 7,
           vorne: 'Ich kann *erklären*, welches **Leid** Marx im Zitat meint.',
           hinten: [
             '„bedrängte Kreatur“ = der leidende Mensch, „herzlose Welt“, „geistlose Zustände“',
             'Gemeint ist kein körperlicher Schmerz, sondern Leid an **unmenschlichen Lebensverhältnissen**: Armut, Ausbeutung, Ungerechtigkeit.'
           ] },
-        { nr: 8,
+        { nr: 7,
           vorne: 'Ich kann *erklären*, mit welcher **Prüffrage** Marx die Religion vor allem beurteilt.',
           hinten: [
             '**Zweck:** Die Religion betäubt den Schmerz, statt die Ursache zu heilen – sie schenkt nur „illusorisches“ (eingebildetes) Glück.',
             'Dazu **Nebenwirkung und Abhängigkeit:** Sie macht passiv.',
             'Dosis und Reinheit sind für Marx nicht das Problem.'
           ] },
-        { nr: 8,
+        { nr: 7,
           vorne: 'Ich kann *erklären*, was sich laut Marx ändern müsste, damit die Menschen kein „Opium“ mehr brauchen.',
           hinten: 'Die **unmenschlichen Lebensverhältnisse** müssen sich ändern: „wirkliches Glück“ statt „illusorisches Glück“. Dann wird Religion überflüssig – nicht verboten.' },
-        { nr: 9,
+        { nr: 8,
           vorne: 'Ich kann *beurteilen*, ob der Vergleich „**Glaube = Wirkstoff**“ passt.',
           hinten: [
             '**Er passt**, wo es um Bedingungen und Folgen geht: Der Gemeindeleiter, der Insulin durch Beten ersetzen will, handelt wie ein „Dealer“.',
             '**Er hinkt** bei Schwester Maria (betet fünfmal am Tag, ist zufrieden – viel Glaube schadet nicht automatisch) und bei Menschen, die nicht glauben, „damit es wirkt“.',
             '**Fazit:** Als Brille, um die Wirkung zu prüfen, passt er – als Erklärung, was Glaube ist, nicht.'
           ] },
-        { nr: 9,
+        { nr: 8,
           vorne: 'Ich kann eine Aussage über Religion *beurteilen*:',
           fall: '„Wer jeden Tag mehrmals betet, dem schadet sein Glaube.“',
           hinten: [
             '**Nicht haltbar.** Schwester Maria betet fünfmal am Tag und ist zufrieden und ausgeglichen.',
             'Die Dosis allein entscheidet nicht – entscheidend sind Art, Umgang und Folgen des Glaubens.'
           ] },
-        { nr: 9,
+        { nr: 8,
           vorne: 'Ich kann eine Aussage über Religion *beurteilen*:',
           fall: '„Religion ist Privatsache. In der Pflege hat sie nichts zu suchen.“',
           hinten: [
@@ -312,28 +299,28 @@ var LERNKARTEN = {
     {
       titel: 'Krise und Bewältigung',
       karten: [
-        { nr: 10,
+        { nr: 9,
           vorne: 'Ich kann *erklären*, was eine **Krise** ist.',
           hinten: [
             'Eine **schwere Belastung**: Das Leben gerät aus dem Gleichgewicht.',
             'Die gewohnten Wege, mit Problemen umzugehen, **helfen nicht mehr**.',
             'Eine Krise ist ein **Wendepunkt**: Sie kann krank machen – man kann aber auch an ihr wachsen.'
           ] },
-        { nr: 10,
+        { nr: 9,
           vorne: 'Ich kann **normative** und **nicht-normative** Krisen *unterscheiden*.',
           hinten: [
             '**normativ:** erwartbar, gehört zum Leben – z. B. Pubertät, Auszug, Rente',
             '**nicht-normativ:** plötzlich und unerwartet – z. B. Unfall, schwere Krankheit, Tod eines Menschen, ein Notfall'
           ] },
-        { nr: 10,
+        { nr: 9,
           vorne: 'Ich kann die Krise *unterscheiden*: normativ oder nicht-normativ?',
           fall: 'Herr D. geht nach 45 Arbeitsjahren in Rente. Er weiß nicht, was er mit seinen Tagen anfangen soll.',
           hinten: '**Normativ:** Die Rente ist erwartbar und gehört zum Leben – trotzdem kann sie eine Krise auslösen.' },
-        { nr: 10,
+        { nr: 9,
           vorne: 'Ich kann die Krise *unterscheiden*: normativ oder nicht-normativ?',
           fall: 'Eine Pflegeschülerin erlebt im Frühdienst, wie ein Bewohner reanimiert werden muss. Seitdem hat sie Albträume.',
           hinten: '**Nicht-normativ:** Der Notfall kam plötzlich und unerwartet.' },
-        { nr: 11,
+        { nr: 10,
           vorne: 'Ich kann das **Spiralmodell** nach Erika Schuchardt *beschreiben*: der Aufbau',
           hinten: [
             'Der Weg durch die Krise verläuft wie eine **Spirale**.',
@@ -341,14 +328,14 @@ var LERNKARTEN = {
             'Nicht jeder erlebt alle Phasen. Die Reihenfolge kann sich ändern, **Rückfälle** sind möglich.',
             'Ziel: die Krise annehmen und wieder selbst handeln.'
           ] },
-        { nr: 11,
+        { nr: 10,
           vorne: 'Ich kann das **Eingangsstadium** nach Schuchardt *beschreiben*.',
           hinten: [
             'Der **Kopf** versucht zu verstehen.',
             '**1 Ungewissheit:** „Was ist eigentlich los? Das ist bestimmt nichts Schlimmes.“',
             '**2 Gewissheit:** „Ja, es ist passiert – aber das kann doch nicht sein!“'
           ] },
-        { nr: 11,
+        { nr: 10,
           vorne: 'Ich kann das **Durchgangsstadium** nach Schuchardt *beschreiben*.',
           hinten: [
             'Die **Gefühle** brechen durch.',
@@ -356,7 +343,7 @@ var LERNKARTEN = {
             '**4 Verhandlung:** „Wenn ich …, dann wird alles wieder gut.“ – Man sucht nach Auswegen.',
             '**5 Depression:** Trauer, Rückzug – „Es hat alles keinen Sinn mehr.“'
           ] },
-        { nr: 11,
+        { nr: 10,
           vorne: 'Ich kann das **Zielstadium** nach Schuchardt *beschreiben*.',
           hinten: [
             'Man **handelt** wieder selbst.',
@@ -364,39 +351,39 @@ var LERNKARTEN = {
             '**7 Aktivität:** „Ich tue etwas und gestalte mein Leben neu.“',
             '**8 Solidarität:** „Ich setze mich mit anderen für andere ein.“'
           ] },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Christin nach dem Notfall: „Was ist da eigentlich passiert? Vielleicht war es gar nicht so schlimm.“',
           hinten: '**1 Ungewissheit:** Sie versucht zu verstehen und hofft, dass es nichts Schlimmes war.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Eine Mutter nach dem Unfall ihres Sohnes: „Die Ärztin hat es mir erklärt. Trotzdem denke ich die ganze Zeit: Das ist ein Albtraum, gleich wache ich auf.“',
           hinten: '**2 Gewissheit:** Sie weiß, was passiert ist, kann es aber noch nicht glauben.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Christin: „Warum hat mir bei der Übergabe niemand gesagt, wie gefährlich das ist?“',
           hinten: '**3 Aggression:** Sie ist wütend, macht Vorwürfe und sucht Schuldige.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Eine Frau nach einem Herzinfarkt ihres Mannes: „Wenn ich ab jetzt jeden Tag frisch koche, dann bekommt er bestimmt keinen zweiten Infarkt.“',
           hinten: '**4 Verhandlung:** „Wenn ich …, dann …“ – sie sucht einen Ausweg und will das Schicksal beeinflussen.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Ein Bewohner nach dem Tod seiner Frau: „Ich gehe nicht mehr in den Speisesaal. Es hat doch alles keinen Sinn mehr.“',
           hinten: '**5 Depression:** Trauer und Rückzug, er sieht keinen Sinn mehr.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Christin: „Ich hatte Angst und war hilflos. Das gehört zu diesem Erlebnis dazu.“',
           hinten: '**6 Annahme:** Sie nimmt an, was passiert ist, und kann damit leben.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Christin: „Ich gehe die Warnzeichen noch einmal durch und übe Reanimation im Kurs.“',
           hinten: '**7 Aktivität:** Sie handelt wieder selbst und gestaltet ihren Weg neu.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann die Aussage einer **Phase** nach Schuchardt *zuordnen* und meine Zuordnung *begründen*:',
           fall: 'Ein Vater, dessen Sohn einen schweren Unfall hatte, gründet eine Gruppe für andere betroffene Eltern.',
           hinten: '**8 Solidarität:** Er setzt sich mit anderen für andere ein.' },
-        { nr: 12,
+        { nr: 11,
           vorne: 'Ich kann Phase 4 nach Schuchardt und Stufe 2 nach Oser und Gmünder *unterscheiden*.',
           fall: '„Wenn ich jeden Abend bete, macht Gott mich wieder gesund.“',
           hinten: [
@@ -404,7 +391,7 @@ var LERNKARTEN = {
             '**Oser und Gmünder** beschreiben, wie jemand über Gott denkt: Tausch mit Gott = **Stufe 2**.',
             'Ein Satz kann zu beiden Modellen passen – achten Sie darauf, nach welchem Modell gefragt ist.'
           ] },
-        { nr: 13,
+        { nr: 12,
           vorne: 'Ich kann **christliche** Hilfen in einer Krise *beschreiben*.',
           hinten: [
             'beten – auch **klagen** („Mein Gott, warum?“, wie in den Psalmen)',
@@ -412,7 +399,7 @@ var LERNKARTEN = {
             'Gespräch mit einer Seelsorgerin oder einem Seelsorger',
             'Abendmahl bzw. Krankensalbung'
           ] },
-        { nr: 13,
+        { nr: 12,
           vorne: 'Ich kann **muslimische** Hilfen in einer Krise *beschreiben*.',
           hinten: [
             'Gebet und Bittgebet (**Dua**)',
@@ -420,7 +407,7 @@ var LERNKARTEN = {
             'Geduld (**Sabr**) und Vertrauen auf Gott',
             'Beistand von Familie und Gemeinde, Gespräch mit dem Imam oder der muslimischen Seelsorge'
           ] },
-        { nr: 13,
+        { nr: 12,
           vorne: 'Ich kann **nicht religiöse** Hilfen in einer Krise *beschreiben*.',
           hinten: [
             'mit vertrauten Menschen reden',
@@ -428,7 +415,7 @@ var LERNKARTEN = {
             'Bewegung, Natur, Musik, feste Tagesabläufe',
             'Beratungsstelle oder Psychotherapie'
           ] },
-        { nr: 13,
+        { nr: 12,
           vorne: 'Ich kann *erklären*, was **Notfallseelsorge** ist.',
           hinten: [
             'Teil der psychosozialen Notfallversorgung (**PSNV**), auch Krisenintervention genannt',
