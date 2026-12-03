@@ -200,6 +200,32 @@ getrennt von „Nutzung (anonym)“, damit eigene Auswertungen dort unverändert
   für dieses Ereignis zählt – keine Namen, keine Gerätekennung, nicht welche Karten gewusst wurden.
 - `?nichtzaehlen=1` und `nutzungZaehlen: false` gelten auch hier.
 
+### Neue Karten und Tagesziel (anonym, nur für die Lehrkraft)
+
+Ob die SuS der Empfehlung „16 Karten pro Tag“ folgen, zählt die App im selben Blatt unter dem
+Kartensatz **„alle“** (alle Kartensätze eines Handys zusammen):
+
+| Datum | Kartensatz | Klasse | Ereignis | Anzahl | Geräte |
+|---|---|---|---|---|---|
+| Fr., 04.12.2026 | alle | 3bfp2-1 | Neue Karten gelernt | 230 | 14 |
+| Fr., 04.12.2026 | alle | 3bfp2-1 | Tagesziel geschafft (16 neue Karten) | 8 | 8 |
+
+- **Neue Karte:** eine Karte, die auf diesem Handy zum ersten Mal umgedreht und bewertet wurde
+  (wie beim Spiel: Vorder- und Rückseite je mindestens 1 Sekunde). Wiederholte Karten zählen nicht,
+  auch nicht nach „Lernstand zurücksetzen“; „Zurück“ nimmt eine neue Karte wieder zurück. Karten, die vor
+  dieser Fassung schon bewertet wurden, gelten als gelernt.
+- **Geräte** bei „Neue Karten gelernt“: Handys, die an dem Tag mindestens eine neue Karte gelernt haben.
+  **Tagesziel geschafft:** Handys, die an dem Tag (Mitternacht bis Mitternacht) so viele neue Karten
+  gelernt haben – jedes Handy höchstens einmal am Tag. Im Beispiel: 8 von 14 Handys.
+- **Ansehen:** Siegerehrung → „📊 Nutzung der App ansehen“ → Abschnitt „Tagesziel“ („Heute: 8 von 14 Handys
+  haben 16 neue Karten geschafft“, darunter eine Zeile je Tag).
+- **Für die SuS unsichtbar** – keine Anzeige, kein Fortschritt „heute x/16“.
+- **Tagesziel ändern:** in `docs/app/einstellungen.js` `neueKartenProTag` (0 = nicht zählen). Das Skript
+  muss dafür nicht geändert werden; ein neues Ziel bekommt eine eigene Zeile.
+- Dafür braucht die Tabelle die aktuelle Fassung von `werkzeuge/highscore-apps-script.gs` (wie unter
+  „Skript geändert?“ neu bereitstellen). **Erst das Skript, dann die App** – das alte Skript lehnt die neuen
+  Meldungen ab, und die App verwirft abgelehnte Meldungen.
+
 ### Siegerehrung am Beamer und Nutzungsübersicht (nur Lehrkraft)
 
 **https://klawittersven-arch.github.io/lernkarten/siegerehrung/** – nirgends in der App verlinkt.
@@ -219,6 +245,7 @@ getrennt von „Nutzung (anonym)“, damit eigene Auswertungen dort unverändert
   – kein Klassenvergleich: Zahl der Aufrufe und ein Säulendiagramm „Aufrufe pro Tag“ (alle Bereiche
   zusammen), mit Filtern für Zeitraum und Kartensatz, Tooltip beim Zeigen auf einen Tag und Tabellenansicht.
   Die Zahlen kommen aus „Nutzung (anonym)“ (nur Anzahlen, keine Namen, keine Gerätekennungen).
+  Darüber der Abschnitt **„Tagesziel: 16 neue Karten pro Tag“** (siehe „Neue Karten und Tagesziel“).
 - Ein Rechner, auf dem eine dieser Seiten geöffnet wurde, zählt bei der Nutzungszählung nicht mit
   (wie `?nichtzaehlen=1`).
 - Dafür braucht die Tabelle die aktuelle Fassung von `werkzeuge/highscore-apps-script.gs` (Aktion `nutzung`).

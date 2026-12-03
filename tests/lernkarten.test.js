@@ -365,8 +365,9 @@ function kartenLaden(ordner) {
   const groesse = (o) => fs.readdirSync(o).filter((d) => d !== 'fragen.js').reduce((t, d) => t + fs.statSync(path.join(o, d)).size, 0);
   for (const S of SAETZE) {
     const kb = Math.round((groesse(APP) + groesse(path.join(H.DOCS, S.ordner))) / 1024);
-    // Grenze: lädt auch mit schwachem Netz in wenigen Sekunden (Stand: rund 150 KB je Kartensatz)
-    H.pruefe(kb < 175, `${S.ordner}: alle Dateien der Lernkarten zusammen ${kb} KB (< 175 KB)`);
+    // Grenze: lädt auch mit schwachem Netz in wenigen Sekunden (Stand: rund 150–177 KB je Kartensatz;
+    // Dez. 2026 von 175 auf 180 KB angehoben – Zählung „neue Karten / Tagesziel“, rund 4 KB)
+    H.pruefe(kb < 180, `${S.ordner}: alle Dateien der Lernkarten zusammen ${kb} KB (< 180 KB)`);
   }
 
   await browser.close();

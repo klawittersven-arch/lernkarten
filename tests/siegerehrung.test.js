@@ -47,6 +47,14 @@ async function main() {
       erwartet.karten += 10 + d; erwartet.begonnen += 2; erwartet.beendet += 1; erwartet.gespielt += 1;
     }
   }
+  // Neue Karten und Tagesziel (Kartensatz „alle“) – erst seit 3 Tagen
+  const neueKarten = (klasse, handys, ziel) => {
+    handys.forEach((anzahl) => a.post(JSON.stringify({ aktion: 'ereignis', satz: 'alle', klasse, ereignis: 'neue-karten', anzahl, neu: true, paket: kennung('p') })));
+    for (let i = 0; i < ziel; i++) a.post(JSON.stringify({ aktion: 'ereignis', satz: 'alle', klasse, ereignis: 'tagesziel-16', anzahl: 1, neu: true, paket: kennung('p') }));
+  };
+  a.uhr.versatz = -2 * TAG; neueKarten('3bfp2-1', [20, 20, 20, 20, 20], 3);
+  a.uhr.versatz = -1 * TAG; neueKarten('3bfp2-1', [10, 10, 10, 10], 0);
+  a.uhr.versatz = 0; neueKarten('3bfp2-1', [12, 20, 30], 2); neueKarten('3bfp2-2', [16, 16, 16, 16, 16, 16, 16], 7);
   a.uhr.versatz = 0;
   // eine Testzeile mit unbekanntem Kartensatz (wird auf der Seite nicht mitgezählt)
   a.post(JSON.stringify({ aktion: 'zaehlen', satz: 'test', klasse: '', bereich: 'lernkarten', neu: true }));
@@ -251,8 +259,19 @@ async function main() {
     H.pruefe(farben.length === 1 && await p.locator('.legende').count() === 0, 'eine Farbe, keine Aufschlüsselung nach Bereich', farben);
     H.pruefe(await p.locator('#d-aufrufe path').count() === 8, 'eine Säule je Tag mit Nutzung');
 
+    // Tagesziel: neue Karten pro Tag (alle Kartensätze zusammen)
+    H.pruefe((await p.locator('#t-ziel').textContent()) === 'Tagesziel: 16 neue Karten pro Tag', 'Abschnitt „Tagesziel: 16 neue Karten pro Tag“');
+    H.pruefe((await p.locator('.ziel-heute').textContent()) === 'Heute: 2 von 3 Handys haben 16 neue Karten geschafft.',
+      'Heute: 2 von 3 Handys haben 16 neue Karten geschafft', await p.locator('.ziel-heute').textContent());
+    const zielZeilen = await p.locator('#ziel tbody tr').evaluateAll((l) => l.map((tr) => [...tr.children].map((c) => c.textContent.trim())));
+    H.pruefe(zielZeilen.length === 3 && zielZeilen[0].slice(1).join('|') === '3|2 von 3|62|21' && zielZeilen[1].slice(1).join('|') === '4|0 von 4|40|10'
+      && zielZeilen[2].slice(1).join('|') === '5|3 von 5|100|20', 'Tabelle: neuester Tag oben; Handys, Tagesziel, neue Karten, pro Handy', zielZeilen);
+    H.pruefe(await p.locator('#ziel .balken i').first().evaluate((e) => e.style.width) === '67%', 'Balken zeigt den Anteil (2 von 3 = 67 %)');
+    await p.locator('#ziel-karte').screenshot({ path: path.join(ERGEBNISSE, 'nutzung-tagesziel.png') });
+
     // Tooltip: Tag und Aufrufe zusammen
     const saeule = p.locator('#d-aufrufe [data-i="9"]');
+    await p.locator('#d-aufrufe').scrollIntoViewIfNeeded(); // das Diagramm steht unter dem Abschnitt „Tagesziel“
     const box = await saeule.boundingBox();
     await p.mouse.move(box.x + box.width / 2, box.y + box.height - 20);
     await p.waitForSelector('#tooltip:not([hidden])');
@@ -279,6 +298,7 @@ async function main() {
     await p.selectOption('#f-satz', 'kb2-beratung');
     H.pruefe((await p.locator('#kennzahlen .wert').first().textContent()) === '0', 'Filter Kartensatz KB II (3BFP2/1 hat dort keine Aufrufe)');
     H.pruefe(/Keine Aufrufe/.test(await p.locator('#d-aufrufe').textContent()), 'keine Aufrufe → Hinweis statt leerem Diagramm');
+    H.pruefe(await p.locator('#ziel tbody tr').count() === 3, 'Filter Kartensatz gilt nicht für das Tagesziel (alle Kartensätze zusammen)');
     await p.selectOption('#f-satz', 'alle');
     await p.selectOption('#f-zeitraum', '7');
     H.pruefe(await p.locator('#d-aufrufe [data-i]').count() === 7, 'Zeitraum: letzte 7 Tage');
@@ -291,6 +311,8 @@ async function main() {
     await p.goto(basis + 'siegerehrung/nutzung.html?k=3bfp2-2');
     await p.waitForSelector('#inhalt:not([hidden])');
     H.pruefe((await p.locator('#kennzahlen .wert').first().textContent()) === de(erwartet.k2), 'Klasse 3BFP2/2: eigene Zahlen');
+    H.pruefe((await p.locator('.ziel-heute').textContent()) === 'Heute: 7 von 7 Handys haben 16 neue Karten geschafft.'
+      && await p.locator('#ziel tbody tr').count() === 1, 'Klasse 3BFP2/2: eigenes Tagesziel (7 von 7), keine Zahlen der 3BFP2/1');
     H.pruefe(!/3BFP2\/1/.test(await p.locator('body').innerText()), 'Klasse 3BFP2/2: 3BFP2/1 kommt nicht vor');
     H.pruefe(/index\.html\?k=3bfp2-2$/.test(await p.locator('#zurueck').getAttribute('href')), '„Zur Siegerehrung“ führt zur Listenauswahl dieser Klasse');
 

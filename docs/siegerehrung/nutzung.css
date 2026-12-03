@@ -121,6 +121,15 @@ th:first-child, td:first-child { text-align: left; }
 thead th { position: sticky; top: 0; background: var(--karte); color: var(--text-2); font-weight: 700; }
 tfoot td { font-weight: 750; border-top: 2px solid var(--achse); }
 
+/* Tagesziel: neue Karten pro Tag */
+.ziel-heute { margin: 12px 0 4px; font-size: 17px; color: var(--text-2); }
+.ziel-heute strong { font-size: 28px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.ziel-hinweis { margin: 8px 0 4px; font-size: 13px; color: var(--text-3); }
+.anteil { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.anteil .balken { display: inline-block; width: 64px; height: 8px; border-radius: 4px; background: var(--gitter); overflow: hidden; }
+.anteil .balken i { display: block; height: 100%; background: var(--s1); }
+.ziel-tabelle .leer { color: var(--text-3); }
+
 /* Tooltip */
 .tooltip {
   position: fixed;

@@ -281,7 +281,9 @@
   } catch (e) { lager = null; }
 
   // angeschaut: so viele Karten wurden insgesamt bewertet, auch wiederholte (für die Spielrunden)
-  var zustand = { stand: {}, abgewaehlt: [], mischen: false, runde: null, angeschaut: 0 };
+  // gelernt: Karten, die auf diesem Handy schon einmal umgedreht und bewertet wurden (id → 1) – nur für die
+  // anonyme Zählung „neue Karten“; bleibt auch nach „Lernstand zurücksetzen“ erhalten
+  var zustand = { stand: {}, abgewaehlt: [], mischen: false, runde: null, angeschaut: 0, gelernt: {} };
   try {
     var roh = lager && lager.getItem(SCHLUESSEL);
     var gelesen = roh ? JSON.parse(roh) : null;
@@ -298,6 +300,11 @@
         }, 0);
       }
       zustand.runde = rundePruefen(gelesen.runde);
+      if (gelesen.gelernt && typeof gelesen.gelernt === 'object' && !Array.isArray(gelesen.gelernt)) zustand.gelernt = gelesen.gelernt;
+      else {
+        // ältere Fassung ohne „gelernt“: alle schon bewerteten Karten gelten als gelernt (zählen nicht mehr als neu)
+        Object.keys(zustand.stand).forEach(function (id) { zustand.gelernt[id] = 1; });
+      }
     }
   } catch (e) { /* beschädigter Speicher → neu beginnen */ }
 
@@ -816,12 +823,18 @@
     }
     // ohne Umdrehen bleibt der Zähler stehen – der Hinweis erklärt jedes Mal, warum
     if (SPIEL && !gesehen) toastZeigen(ST.nichtGezaehlt);
-    r.verlauf.push({ id: id, vorher: zustand.stand[id] || null, gezaehlt: zaehlt, runde: gratulation });
+    // neue Karte: auf diesem Handy zum ersten Mal richtig (umgedreht, nicht nur durchgewischt) bewertet
+    var neu = zaehlt && !zustand.gelernt[id];
+    if (neu) zustand.gelernt[id] = 1;
+    r.verlauf.push({ id: id, vorher: zustand.stand[id] || null, gezaehlt: zaehlt, runde: gratulation, neu: neu });
     zustand.stand[id] = wert;
     r.ergebnis[id] = wert;
     r.pos++;
     speichern();
     if (LK) LK.ereignisZaehlen(SATZ, 'karten'); // anonyme Zählung, für die SuS unsichtbar
+    // anonym: neue Karten und Tagesziel, für die SuS unsichtbar (abgesichert: ein Handy mit schwachem Netz
+    // kann kurz eine ältere highscore.js aus dem Offline-Speicher haben)
+    if (LK && neu && typeof LK.neueKarte === 'function') LK.neueKarte(1);
 
     var weiter = function () {
       sperre = false;
@@ -847,6 +860,10 @@
     if (v.vorher) zustand.stand[v.id] = v.vorher; else delete zustand.stand[v.id];
     // zurückgenommene Karte zählt nicht mehr – und eine dadurch verdiente Runde auch nicht
     if (v.gezaehlt && zustand.angeschaut > 0) zustand.angeschaut--;
+    if (v.neu) {
+      delete zustand.gelernt[v.id];
+      if (LK && typeof LK.neueKarte === 'function') LK.neueKarte(-1);
+    }
     if (v.runde && SPIEL) {
       var verdient = Math.max(0, LK.Runden.verdient(SATZ) - 1);
       LK.Runden.verdientSetzen(SATZ, verdient);

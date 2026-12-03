@@ -436,6 +436,54 @@
     if (!GESAMMELT[ereignis] || v.offen >= EREIGNIS_BUENDEL) ereignisseSenden(k);
   }
 
+  /* ---------- Neue Karten und Tagesziel (anonym, nur für die Lehrkraft – auf dem Handy nicht zu sehen):
+     Neu ist eine Karte, die auf diesem Handy zum ersten Mal umgedreht und bewertet wurde (das merkt sich
+     lernkarten.js je Kartensatz). Gezählt wird über alle Kartensätze zusammen, gemeldet unter dem
+     Kartensatz „alle“: „neue-karten“ (Anzahl = neue Karten, Geräte = Handys, die heute neue Karten
+     gelernt haben) und einmal am Tag „tagesziel-16“, sobald das Handy heute 16 neue Karten geschafft hat
+     (Wert aus einstellungen.js: neueKartenProTag). Gesendet werden wie oben nur Anzahlen. ---------- */
+  var ALLE = 'alle';
+  var TAGESZIEL = 'lernkarten:tagesziel'; // { tag, neu: neue Karten heute, ziel: Tagesziel heute schon gemeldet }
+
+  function tageszielWert() {
+    var n = Math.floor(Number(E.neueKartenProTag));
+    return n > 0 && n <= 999 ? n : 0;
+  }
+
+  // +1: eine neue Karte gelernt; -1: diese Karte wurde mit „Zurück“ zurückgenommen
+  function neueKarte(richtung) {
+    if (!tageszielWert() || !zaehlenErlaubt()) return;
+    var tag = heute();
+    var z = lesen(TAGESZIEL);
+    if (!z || typeof z !== 'object' || z.tag !== tag) z = { tag: tag, neu: 0, ziel: false };
+    z.neu = ganzeZahl(z.neu);
+    var alle = ereignisseLesen();
+    var k = ALLE + '|neue-karten';
+    var v = alle[k] || {};
+    if (richtung > 0) {
+      z.neu++;
+      v.offen = ganzeZahl(v.offen) + 1;
+    } else {
+      if (z.neu > 0) z.neu--;
+      if (ganzeZahl(v.offen) > 0) v.offen = ganzeZahl(v.offen) - 1; // noch nicht gesendet: einfach weglassen
+    }
+    alle[k] = v;
+    // Tagesziel: höchstens einmal am Tag melden (wird es zurückgenommen und wieder erreicht, nicht noch einmal)
+    var ziel = tageszielWert();
+    var kz = ALLE + '|tagesziel-' + ziel;
+    var erreicht = richtung > 0 && !z.ziel && z.neu >= ziel;
+    if (erreicht) {
+      z.ziel = true;
+      var vz = alle[kz] || {};
+      vz.offen = ganzeZahl(vz.offen) + 1;
+      alle[kz] = vz;
+    }
+    schreiben(TAGESZIEL, z);
+    schreiben(EREIGNISSE, alle);
+    if (erreicht) ereignisseSenden(kz);
+    if (ganzeZahl(v.offen) >= EREIGNIS_BUENDEL) ereignisseSenden(k);
+  }
+
   // Reste beim Verlassen der Seite senden und – falls etwas liegen geblieben ist – kurz nach dem Öffnen
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') ereignisseSenden(null, true);
@@ -546,6 +594,7 @@
     geraeteId: geraeteId,
     nutzungZaehlen: nutzungZaehlen,
     ereignisZaehlen: ereignisZaehlen,
+    neueKarte: neueKarte,
     klasseErfragen: klasseErfragen
   };
 })();
