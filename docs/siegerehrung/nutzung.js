@@ -92,6 +92,12 @@
       return z && /^\d{4}-\d{2}-\d{2}$/.test(z[0]) && satzBekannt(z[1]) && z[2] === KLASSE.kennung;
     });
   }
+  // Zeilen unter dem Kartensatz „alle“ (alle Kartensätze eines Handys zusammen): neue Karten und Tagesziel
+  function alleSaetzeDieserKlasse(liste) {
+    return (liste || []).filter(function (z) {
+      return z && /^\d{4}-\d{2}-\d{2}$/.test(z[0]) && z[1] === 'alle' && z[2] === KLASSE.kennung;
+    });
+  }
   function laden() {
     var a = adresse();
     $('stand').textContent = 'Die Zahlen werden geladen …';
@@ -103,7 +109,7 @@
       .then(function (d) {
         clearTimeout(zeit);
         if (!d || !d.ok || !Array.isArray(d.nutzung)) throw new Error((d && d.fehler) || 'keine Daten');
-        daten = { nutzung: nurDieseKlasse(d.nutzung) };
+        daten = { nutzung: nurDieseKlasse(d.nutzung), alle: alleSaetzeDieserKlasse(d.ereignisse) };
         var jetzt = new Date();
         $('stand').textContent = 'Stand: ' + jetzt.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }) +
           ', ' + jetzt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
@@ -146,6 +152,71 @@
       tage: tage, aufrufe: aufrufe, summe: summe,
       tageMitNutzung: aufrufe.filter(function (v) { return v > 0; }).length
     };
+  }
+
+  /* ---------- Tagesziel: x von y Handys haben heute z neue Karten geschafft ---------- */
+  var ZIEL = (function () { var n = Math.floor(Number(E.neueKartenProTag)); return n > 0 ? n : 0; })();
+  var ZIEL_TEXT = /^Tagesziel geschafft \((\d+) neue Karten\)$/;
+
+  function zielAuswerten() {
+    var ende = tagZahl(heute());
+    var start = f.zeitraum === 'alle' ? -Infinity : ende - Number(f.zeitraum) + 1;
+    var tage = {};
+    daten.alle.forEach(function (z) {
+      var t = tagZahl(z[0]);
+      if (t < start || t > ende) return;
+      var e = tage[z[0]] || (tage[z[0]] = { tag: z[0], handys: 0, karten: 0, geschafft: {} });
+      if (z[3] === 'Neue Karten gelernt') { e.karten += z[4]; e.handys += z[5]; return; }
+      var m = ZIEL_TEXT.exec(z[3]);
+      if (m) e.geschafft[m[1]] = (e.geschafft[m[1]] || 0) + z[4];
+    });
+    return Object.keys(tage).sort().reverse().map(function (t) {
+      var e = tage[t];
+      // Ziel des Tages: das aus den Einstellungen, sonst (Ziel wurde geändert) das an diesem Tag gemeldete
+      var ziele = Object.keys(e.geschafft);
+      e.ziel = ziele.indexOf(String(ZIEL)) !== -1 || !ziele.length ? ZIEL : Number(ziele[0]);
+      e.anzahl = e.geschafft[String(e.ziel)] || 0;
+      return e;
+    });
+  }
+
+  function anteil(e) {
+    var p = e.handys > 0 ? Math.min(100, Math.round(100 * e.anzahl / e.handys)) : 0;
+    return '<span class="anteil"><span>' + zahl(e.anzahl) + ' von ' + zahl(e.handys) + '</span>' +
+      '<span class="balken" aria-hidden="true"><i style="width:' + p + '%"></i></span></span>';
+  }
+
+  function zielZeichnen() {
+    $('ziel-karte').hidden = !ZIEL; // neueKartenProTag: 0 = keine Tagesziel-Zählung
+    if (!ZIEL) return;
+    $('ziel-wert').textContent = zahl(ZIEL);
+    var box = $('ziel');
+    var liste = zielAuswerten();
+    if (!liste.length) {
+      box.innerHTML = '<p class="leer-hinweis">Noch keine Zahlen im gewählten Zeitraum. Gezählt wird, seit die neue Fassung ' +
+        'des Google-Skripts bereitgestellt ist.</p>';
+      return;
+    }
+    var h = '';
+    var heuteE = liste[0].tag === heute() ? liste[0] : null;
+    if (heuteE) {
+      h += '<p class="ziel-heute">Heute: <strong>' + zahl(heuteE.anzahl) + ' von ' + zahl(heuteE.handys) + '</strong> Handys haben ' +
+        zahl(heuteE.ziel) + ' neue Karten geschafft.</p>';
+    } else {
+      h += '<p class="ziel-heute">Heute hat noch kein Handy neue Karten gelernt.</p>';
+    }
+    h += '<div class="tabelle-box ziel-tabelle"><table><thead><tr><th scope="col">Tag</th>' +
+      '<th scope="col">Handys mit neuen Karten</th><th scope="col">Tagesziel geschafft</th>' +
+      '<th scope="col">Neue Karten</th><th scope="col">pro Handy</th></tr></thead><tbody>';
+    liste.forEach(function (e) {
+      var anders = e.ziel !== ZIEL ? ' <span class="leer">(Ziel ' + zahl(e.ziel) + ')</span>' : '';
+      h += '<tr><th scope="row">' + esc(tagMittel(e.tag)) + '</th><td>' + zahl(e.handys) + '</td><td>' + anteil(e) + anders + '</td>' +
+        '<td>' + zahl(e.karten) + '</td><td>' + (e.handys > 0 ? zahl(Math.round(e.karten / e.handys)) : '<span class="leer">–</span>') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<p class="ziel-hinweis">Ein Handy ist nicht immer eine Person (manche lernen auf zwei Geräten). Wer schon alle Karten ' +
+      'gelernt hat, kann keine neuen mehr lernen. Wiederholte Karten zählen hier nicht.</p>';
+    box.innerHTML = h;
   }
 
   /* ---------- Kennzahl ---------- */
@@ -290,6 +361,7 @@
     ansicht();
     var a = auswerten();
     kennzahlen(a);
+    zielZeichnen();
     saeulen($('d-aufrufe'), a.tage, a.aufrufe);
     $('tab-aufrufe').innerHTML = tabelle(a);
   }

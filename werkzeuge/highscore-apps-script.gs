@@ -18,6 +18,9 @@
  *   Datum | Kartensatz | Klasse | Ereignis | Anzahl | Geräte
  * Die Handys senden dafür nur Kartensatz, Klasse, Bereich bzw. Ereignis und Anzahl –
  * keine Namen, keine Kennung.
+ * Unter dem Kartensatz „alle“ stehen dort außerdem „Neue Karten gelernt“ (alle Kartensätze eines
+ * Handys zusammen; Geräte = Handys, die an dem Tag neue Karten gelernt haben) und
+ * „Tagesziel geschafft (16 neue Karten)“ (Anzahl = Handys, die das Tagesziel geschafft haben).
  * ===================================================================== */
 
 // Geheimer Schlüssel für das Zurücksetzen – nur Buchstaben und Ziffern, mindestens 12 Zeichen.
@@ -53,8 +56,17 @@ var EREIGNISSE = {
   'challenge-ende': 'Challenge beendet',
   'runde-angeboten': 'Spielrunde angeboten',
   'runde-abgelehnt': 'Spielrunde abgelehnt',
-  'runde-gespielt': 'Spielrunde gespielt'
+  'runde-gespielt': 'Spielrunde gespielt',
+  // Kartensatz „alle“: alle Kartensätze eines Handys zusammen
+  'neue-karten': 'Neue Karten gelernt'
 };
+// „tagesziel-16“ → „Tagesziel geschafft (16 neue Karten)“: das Handy hat heute so viele neue Karten gelernt
+var TAGESZIEL_MUSTER = /^tagesziel-([1-9][0-9]{0,2})$/;
+function ereignisText(kennung) {
+  if (EREIGNISSE.hasOwnProperty(kennung)) return EREIGNISSE[kennung];
+  var m = TAGESZIEL_MUSTER.exec(kennung);
+  return m ? 'Tagesziel geschafft (' + m[1] + ' neue Karten)' : '';
+}
 var MAX_ANZAHL_JE_MELDUNG = 200;
 var PAKET_MERKEN_SEKUNDEN = 21600; // so lange erkennt das Skript doppelt gesendete Pakete (6 Stunden)
 var MAX_EREIGNIS_ZEILEN_PRO_TAG = 100;
@@ -214,7 +226,7 @@ function zaehlen(d) {
 function ereignisZaehlen(d) {
   var satz = String(d.satz || '');
   var klasse = String(d.klasse || '');
-  var ereignis = EREIGNISSE.hasOwnProperty(String(d.ereignis)) ? EREIGNISSE[d.ereignis] : '';
+  var ereignis = ereignisText(String(d.ereignis));
   var anzahl = Math.floor(Number(d.anzahl));
   if (!LISTE_MUSTER.test(satz) || (klasse && !LISTE_MUSTER.test(klasse)) || !ereignis) return { ok: false, fehler: 'ungültig' };
   if (!(anzahl >= 1)) anzahl = 1;

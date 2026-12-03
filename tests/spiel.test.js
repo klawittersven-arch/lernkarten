@@ -156,6 +156,21 @@ function kartenIds(ordner) {
     a.uhr.versatz = 24 * 3600 * 1000;
     z({ anzahl: 4, neu: true });
     H.pruefe(blatt().zeilen.filter((r) => r[3] === 'Karten bewertet' && r[2] === '3bfp2-1').length === 2, 'am nächsten Tag beginnt eine neue Zeile');
+
+    // Neue Karten und Tagesziel: Kartensatz „alle“ (alle Kartensätze eines Handys zusammen)
+    const alle = (text) => (blatt().zeilen.find((r) => r[1] === 'alle' && r[2] === '3bfp2-1' && r[3] === text) || []);
+    z({ satz: 'alle', ereignis: 'neue-karten', anzahl: 12, neu: true });
+    z({ satz: 'alle', ereignis: 'neue-karten', anzahl: 9, neu: false });
+    z({ satz: 'alle', ereignis: 'neue-karten', anzahl: 3, neu: true });
+    H.pruefe(alle('Neue Karten gelernt')[4] === 24 && alle('Neue Karten gelernt')[5] === 2,
+      '„Neue Karten gelernt“ unter Kartensatz „alle“: Anzahl 24, Geräte 2', alle('Neue Karten gelernt'));
+    z({ satz: 'alle', ereignis: 'tagesziel-16', anzahl: 1, neu: true });
+    H.pruefe(alle('Tagesziel geschafft (16 neue Karten)')[4] === 1 && alle('Tagesziel geschafft (16 neue Karten)')[5] === 1,
+      '„tagesziel-16“ → Zeile „Tagesziel geschafft (16 neue Karten)“', alle('Tagesziel geschafft (16 neue Karten)'));
+    z({ satz: 'alle', ereignis: 'tagesziel-20', anzahl: 1, neu: true });
+    H.pruefe(alle('Tagesziel geschafft (20 neue Karten)')[4] === 1, 'anderes Tagesziel (20) → eigene Zeile, ohne das Skript zu ändern');
+    H.pruefe(['tagesziel-0', 'tagesziel-016', 'tagesziel-1000', 'tagesziel-', 'tagesziel-x', 'tagesziel-16 ', 'Tagesziel-16'].every((x) => z({ satz: 'alle', ereignis: x }).ok === false),
+      'unzulässige Tagesziele abgelehnt (0, führende Null, über 999, ohne Zahl)');
   }
 
   /* ---------- 2. Im Browser ---------- */
@@ -724,6 +739,113 @@ function kartenIds(ordner) {
     await l.goto(basis + 'spiel/?satz=kb2-beratung');
     H.pruefe(await l.locator('#klasse-frage').count() === 0, '… auch nicht im Spiel');
     await c11.close();
+  }
+
+  console.log('\n== Neue Karten und Tagesziel (anonym, nur für die Lehrkraft)');
+  {
+    attrappe.blaetter.delete('Ereignisse (anonym)');
+    const zeile = (text) => {
+      const b = attrappe.blaetter.get('Ereignisse (anonym)');
+      const z = b ? b.zeilen.find((r) => r[1] === 'alle' && r[2] === '3bfp2-1' && r[3] === text) : undefined;
+      return z ? { anzahl: z[4], geraete: z[5] } : { anzahl: 0, geraete: 0 };
+    };
+    const neu = () => zeile('Neue Karten gelernt');
+    const ziel = () => zeile('Tagesziel geschafft (16 neue Karten)');
+    // Mindestzeit je Kartenseite für den Test auf 0 (umgedreht werden muss die Karte trotzdem)
+    const ohneWarten = () => {
+      let e;
+      Object.defineProperty(window, 'EINSTELLUNGEN', { configurable: true, get: () => e, set: (v) => { v.mindestSekundenJeSeite = 0; e = v; } });
+    };
+    const c13 = await kontext();
+    await c13.addInitScript(ohneWarten);
+    const s = await c13.newPage();
+    H.beobachten(s, protokoll, 'tagesziel');
+    s.on('dialog', (d) => d.accept());
+    const gesendet = [];
+    s.on('request', (r) => { if (r.method() === 'POST') { try { const d = JSON.parse(r.postData()); if (d.aktion === 'ereignis' && d.satz === 'alle') gesendet.push(d); } catch (e) { /* anderes */ } } });
+    const richtig = async (knopf = '#knopf-gewusst') => { await s.click('#karte'); await s.click(knopf); };
+    const lokal = () => lesen(s, 'lernkarten:tagesziel');
+
+    await s.goto(basis + 'kb1-notfall/?klasse=3bfp2-1');
+    H.pruefe(await s.evaluate(() => window.EINSTELLUNGEN.neueKartenProTag) === 16, 'Einstellung neueKartenProTag: 16');
+    await s.click('#knopf-start');
+    for (let i = 0; i < 9; i++) await richtig(i % 3 ? '#knopf-gewusst' : '#knopf-nochnicht');
+    await s.waitForTimeout(400);
+    H.pruefe(gesendet.length === 0 && (await lokal()).neu === 9, '9 neue Karten (gewusst oder nicht): noch nichts gesendet, auf dem Handy 9');
+    await richtig();
+    H.pruefe(await H.bis(() => neu().anzahl === 10) && neu().geraete === 1, '10. neue Karte: Paket „Neue Karten gelernt“ 10, Geräte 1', neu());
+    H.pruefe(JSON.stringify(Object.keys(gesendet[0]).sort()) === JSON.stringify(['aktion', 'anzahl', 'ereignis', 'klasse', 'neu', 'paket', 'satz'])
+      && gesendet[0].satz === 'alle' && gesendet[0].ereignis === 'neue-karten',
+      'gesendet werden nur Kartensatz „alle“, Klasse, Ereignis, Anzahl, „neu“ und eine Paketkennung – keine Karten, kein Name, keine Gerätekennung', gesendet[0]);
+    await s.click('#knopf-gewusst'); // ohne Umdrehen: zählt nicht als gelernt
+    H.pruefe((await lokal()).neu === 10, 'Karte ohne Umdrehen bewertet: keine neue Karte');
+    await s.click('#knopf-zurueck');
+    await richtig();
+    H.pruefe((await lokal()).neu === 11, '… zurückgenommen und richtig gelernt: jetzt neue Karte (11)');
+    await richtig();
+    H.pruefe((await lokal()).neu === 12, '12 neue Karten');
+    await s.click('#knopf-zurueck');
+    H.pruefe((await lokal()).neu === 11, '„Zurück“ nimmt die neue Karte zurück (11)');
+    await richtig();
+    H.pruefe((await lokal()).neu === 12, '… und noch einmal gelernt zählt sie wieder (12)');
+    H.pruefe(ziel().anzahl === 0, 'Tagesziel noch nicht erreicht');
+    const textSuS = await s.locator('body').innerText();
+    H.pruefe(!/Tagesziel|neue Karten|von 16|\/16/i.test(textSuS), 'für die SuS ist nichts davon zu sehen');
+
+    // anderer Kartensatz: zählt zusammen
+    await s.goto(basis + 'eth-notfall/?klasse=3bfp2-1');
+    H.pruefe(await H.bis(() => neu().anzahl === 12) && neu().geraete === 1, 'Seite verlassen: Rest nachgesendet (12), weiterhin 1 Gerät', neu());
+    await s.click('#knopf-start');
+    for (let i = 0; i < 3; i++) await richtig();
+    H.pruefe((await lokal()).neu === 15 && ziel().anzahl === 0, 'ETH: weitere 3 neue Karten → 15 (alle Kartensätze zusammen)');
+    await richtig();
+    H.pruefe(await H.bis(() => ziel().anzahl === 1) && ziel().geraete === 1, '16. neue Karte: sofort „Tagesziel geschafft (16 neue Karten)“ 1', ziel());
+    await s.click('#knopf-zurueck');
+    await richtig();
+    for (let i = 0; i < 4; i++) await richtig();
+    await s.goto(basis + 'kb1-notfall/');
+    H.pruefe(await H.bis(() => neu().anzahl === 20) && neu().geraete === 1 && ziel().anzahl === 1,
+      'weiter gelernt (20) und zwischendurch zurückgenommen: Tagesziel wird nur einmal am Tag gemeldet', { neu: neu(), ziel: ziel() });
+
+    // Wiederholte Karten sind nicht neu – auch nicht nach „Lernstand zurücksetzen“
+    await s.click('#zuruecksetzen');
+    await s.click('#knopf-start');
+    for (let i = 0; i < 5; i++) await richtig();
+    H.pruefe((await lokal()).neu === 20, 'nach „Lernstand zurücksetzen“: schon gelernte Karten zählen nicht noch einmal als neu');
+    await c13.close();
+
+    // ältere Fassung: bisher bewertete Karten gelten als gelernt (keine Nachzählung)
+    const c14 = await kontext();
+    await c14.addInitScript(ohneWarten);
+    const t = await c14.newPage();
+    H.beobachten(t, protokoll, 'tagesziel-alt');
+    const ids = kartenIds('kb1-notfall');
+    await t.goto(basis + 'kb1-notfall/?klasse=3bfp2-1');
+    await t.evaluate((ids) => localStorage.setItem('lernkarten:kb1-notfall', JSON.stringify({ stand: { [ids[0]]: 'g', [ids[1]]: 'n', [ids[2]]: 'g' }, abgewaehlt: [], mischen: false, runde: null, angeschaut: 3 })), ids);
+    await t.evaluate(() => localStorage.setItem('lernkarten:tagesziel', JSON.stringify({ tag: '2000-1-1', neu: 30, ziel: true })));
+    await t.reload();
+    await t.click('#knopf-start-2'); // „Alle … Karten lernen“ (in der Ich-kann-Reihenfolge)
+    for (let i = 0; i < 3; i++) { await t.click('#karte'); await t.click('#knopf-gewusst'); }
+    const nachAlt = await lesen(t, 'lernkarten:tagesziel');
+    H.pruefe(nachAlt.tag === '2000-1-1', 'Lernstand aus der älteren Fassung: die 3 schon bewerteten Karten sind nicht neu', nachAlt);
+    await t.click('#karte');
+    await t.click('#knopf-gewusst');
+    const nachNeu = await lesen(t, 'lernkarten:tagesziel');
+    H.pruefe(nachNeu.tag !== '2000-1-1' && nachNeu.neu === 1 && nachNeu.ziel === false, '4. Karte ist neu; neuer Tag: Zähler beginnt bei 1, Tagesziel offen', nachNeu);
+    await c14.close();
+
+    // Lehrkraft-Handy zählt nicht
+    const c15 = await kontext();
+    await c15.addInitScript(ohneWarten);
+    const l = await c15.newPage();
+    const vorher = neu().anzahl;
+    await l.goto(basis + 'kb2-notfall/?nichtzaehlen=1');
+    await l.click('#knopf-start');
+    for (let i = 0; i < 12; i++) { await l.click('#karte'); await l.click('#knopf-gewusst'); }
+    await l.goto(basis + 'kb1-notfall/');
+    await l.waitForTimeout(800);
+    H.pruefe(neu().anzahl === vorher && (await lesen(l, 'lernkarten:tagesziel')) === null, 'Lehrkraft-Handy (?nichtzaehlen=1): keine neuen Karten gezählt');
+    await c15.close();
   }
 
   console.log('\n== Datenschutz');
