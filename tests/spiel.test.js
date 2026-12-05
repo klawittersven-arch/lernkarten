@@ -751,10 +751,11 @@ function kartenIds(ordner) {
     };
     const neu = () => zeile('Neue Karten gelernt');
     const ziel = () => zeile('Tagesziel geschafft (16 neue Karten)');
-    // Mindestzeit je Kartenseite für den Test auf 0 (umgedreht werden muss die Karte trotzdem)
+    // Test-Einstellungen: Mindestzeit je Kartenseite 0 (umgedreht werden muss die Karte trotzdem) und festes
+    // Tagesziel 16 – unabhängig davon, was in einstellungen.js gerade empfohlen ist
     const ohneWarten = () => {
       let e;
-      Object.defineProperty(window, 'EINSTELLUNGEN', { configurable: true, get: () => e, set: (v) => { v.mindestSekundenJeSeite = 0; e = v; } });
+      Object.defineProperty(window, 'EINSTELLUNGEN', { configurable: true, get: () => e, set: (v) => { v.mindestSekundenJeSeite = 0; v.neueKartenProTag = 16; e = v; } });
     };
     const c13 = await kontext();
     await c13.addInitScript(ohneWarten);
@@ -767,7 +768,8 @@ function kartenIds(ordner) {
     const lokal = () => lesen(s, 'lernkarten:tagesziel');
 
     await s.goto(basis + 'kb1-notfall/?klasse=3bfp2-1');
-    H.pruefe(await s.evaluate(() => window.EINSTELLUNGEN.neueKartenProTag) === 16, 'Einstellung neueKartenProTag: 16');
+    const eingestellt = Number((/neueKartenProTag:\s*(\d+)/.exec(fs.readFileSync(path.join(H.DOCS, 'app', 'einstellungen.js'), 'utf8')) || [])[1]);
+    H.pruefe(eingestellt >= 1 && eingestellt <= 999, `einstellungen.js: neueKartenProTag ${eingestellt} (Test rechnet mit 16)`);
     await s.click('#knopf-start');
     for (let i = 0; i < 9; i++) await richtig(i % 3 ? '#knopf-gewusst' : '#knopf-nochnicht');
     await s.waitForTimeout(400);
