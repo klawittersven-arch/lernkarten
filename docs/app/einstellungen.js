@@ -28,7 +28,7 @@ var EINSTELLUNGEN = {
   // nie umgedreht und bewertet wurde. Die App meldet anonym, wie viele neue Karten ein Handy heute
   // gelernt hat und ob es das Tagesziel geschafft hat (Blatt „Ereignisse (anonym)“, Kartensatz „alle“).
   // Zu sehen in der Nutzungsübersicht (Siegerehrung → „📊 Nutzung der App ansehen“). 0 = nicht zählen.
-  neueKartenProTag: 16,
+  neueKartenProTag: 32,
 
   // Je so viele angeschaute Lernkarten gibt es eine Spielrunde. Eine Karte zählt, wenn sie umgedreht
   // und dann mit „Gewusst“ oder „Noch nicht“ bewertet wurde – auch wiederholte Karten.
